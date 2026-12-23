@@ -1,0 +1,20 @@
+d = 3   claimed limit of delta/theta^3 = 0.148148
+   p (d-1) - 1 = 1e-01   t = 1.818182e-01   theta = 2.487603e-01   delta/theta^3 = 0.214749
+   p (d-1) - 1 = 1e-02   t = 1.980198e-02   theta = 2.940986e-02   delta/theta^3 = 0.154148
+   p (d-1) - 1 = 1e-03   t = 1.998002e-03   theta = 2.994010e-03   delta/theta^3 = 0.148741
+   p (d-1) - 1 = 1e-04   t = 1.999800e-04   theta = 2.999400e-04   delta/theta^3 = 0.148208
+d = 4   claimed limit of delta/theta^3 = 0.562500
+   p (d-1) - 1 = 1e-01   t = 9.384470e-02   theta = 1.194476e-01   delta/theta^3 = 0.661199
+   p (d-1) - 1 = 1e-02   t = 9.933884e-03   theta = 1.317961e-02   delta/theta^3 = 0.572350
+   p (d-1) - 1 = 1e-03   t = 9.993339e-04   theta = 1.331780e-03   delta/theta^3 = 0.563484
+   p (d-1) - 1 = 1e-04   t = 9.999333e-05   theta = 1.333178e-04   delta/theta^3 = 0.562609
+d = 5   claimed limit of delta/theta^3 = 1.280000
+   p (d-1) - 1 = 1e-01   t = 6.322922e-02   theta = 7.661932e-02   delta/theta^3 = 1.402633
+   p (d-1) - 1 = 1e-02   t = 6.629915e-03   theta = 8.260013e-03   delta/theta^3 = 1.292749
+   p (d-1) - 1 = 1e-03   t = 6.662966e-04   theta = 8.325934e-04   delta/theta^3 = 1.281280
+   p (d-1) - 1 = 1e-04   t = 6.666296e-05   theta = 8.332593e-05   delta/theta^3 = 1.280132
+d = 8   claimed limit of delta/theta^3 = 5.359375
+   p (d-1) - 1 = 1e-01   t = 3.195116e-02   theta = 3.595118e-02   delta/theta^3 = 5.474055
+   p (d-1) - 1 = 1e-02   t = 3.318625e-03   theta = 3.786442e-03   delta/theta^3 = 5.372573
+   p (d-1) - 1 = 1e-03   t = 3.331853e-04   theta = 3.807198e-04   delta/theta^3 = 5.360713
+   p (d-1) - 1 = 1e-04   t = 3.333185e-05   theta = 3.809291e-05   delta/theta^3 = 5.359563

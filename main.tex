@@ -1,0 +1,1482 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}_d}
+\newcommand{\lp}{\lambda_p}
+\newcommand{\lc}{\lambda_{p}^{\complement}}
+\hypersetup{pdftitle={Critical behaviour of the percolation transitions of the contact process on regular trees},pdfauthor={Yitzchak Shmalo}}
+
+\title[Percolation transitions of the contact process on regular trees]{Critical behaviour of the percolation transitions of the contact process on regular trees}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{60K35, 82C22, 82B43}
+\keywords{contact process, regular tree, upper invariant law, percolation, critical exponents, large degree}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For the contact process on the $d$-regular tree in its upper invariant law, Fernley and Jacob studied the threshold $\lambda_p$ above which the infected vertices percolate and the threshold $\lambda_p^{\complement}$ below which the healthy vertices percolate, and asked how the two percolation probabilities behave at these thresholds. We show that above the survival threshold a finite infection has exponential moments and all local probabilities are real analytic in the infection rate $\lambda$, and that percolation of either kind is decided by the exponential rate at which a long geodesic path is entirely healthy or entirely infected. For every $d\ge3$ the healthy percolation probability is at most a constant times $\lambda_p^{\complement}-\lambda$, and $\lambda_p^{\complement}\ge1-1/d$. For $d\ge100$ it is also at least a constant times $\lambda_p^{\complement}-\lambda$, so it is not differentiable at the threshold, and the radius and the volume of the critical healthy cluster have the tails $1/n$ and $N^{-1/2}$. As $d\to\infty$ we prove $\lambda_p^{\complement}=1+1/(3d^2)+O(d^{-3})$ and $\lambda_p=1/d+\coth(1)/d^2+o(d^{-2})$, and for all large $d$ the infected percolation probability is at least a constant times $\lambda-\lambda_p$ near the threshold. So in large degree neither transition has a derivative at its threshold.
+\end{abstract}
+
+\maketitle
+\markboth{Percolation transitions of the contact process on regular trees}{Percolation transitions of the contact process on regular trees}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The two percolation transitions}
+\phantomsection\label{def:1}Let $\T$ be the $d$-regular tree, $d\ge3$, with a fixed vertex $o$. The contact process on $\T$ with infection rate $\lambda>0$ per edge and recovery rate $1$ has an upper invariant law, the limit of the law at time $t$ of the process started with every vertex infected~\cite{Lig85}. Let $X_\lambda$ be a random set of vertices with this law. Its vertices are called infected and the other vertices healthy. Let
+\[
+ \rho(\lambda)=\Pb(o\in X_\lambda)
+\]
+be the density, which is also the probability that the process started from the single infected vertex $o$ survives. It is positive exactly for $\lambda>\lambda_1$, where $\lambda_1$ is the first critical value of Pemantle~\cite{Pem92}. Pemantle proved that for $d\ge4$ the process has a second critical value $\lambda_2>\lambda_1$, below which a surviving infection leaves every finite set, and Liggett~\cite{Lig96} and Stacey~\cite{Sta96} proved the same for $d=3$.
+
+Let
+\begin{align*}
+ \theta^{\mathrm{inf}}(\lambda)&=\Pb\bigl(o\text{ lies in an infinite component of }X_\lambda\bigr),\\
+ \theta^{\mathrm{hea}}(\lambda)&=\Pb\bigl(o\text{ lies in an infinite component of }V(\T)\setminus X_\lambda\bigr)
+\end{align*}
+be the two percolation probabilities; components are taken in the induced subgraph. The sets $X_\lambda$ can be coupled so as to increase with $\lambda$, and the thresholds are
+\[
+ \lp=\sup\{\lambda:\theta^{\mathrm{inf}}(\lambda)=0\},\qquad\lc=\inf\{\lambda:\theta^{\mathrm{hea}}(\lambda)=0\}.
+\]
+The threshold $\lp$ was introduced on general graphs by Liggett and Steif~\cite{LS06}, and the healthy threshold is discussed by R\'ath and Valesin~\cite{RV22}. On $\T$ they were studied by Fernley and Jacob~\cite{FJ26}, who proved
+\begin{equation}\label{eq:FJ}
+ \lambda_1<\lp\le\frac1{d-2},\qquad\max\Bigl(\lambda_1,\,1-\frac2d\Bigr)\le\lc\le1+\frac1{d-2},
+\end{equation}
+with $\lambda_1<\lc$, and $\lp\le1/(d-2+\frac1{91})$ for $d\ge7$~\cite[Theorems~2.1 and~2.4]{FJ26}. They note that the bounds of Pemantle~\cite[Theorem~2.2]{Pem92} give
+\[
+ 1\le\liminf_{d\to\infty}d^2\Bigl(\lambda_1-\frac1d\Bigr)\le\limsup_{d\to\infty}d^2\Bigl(\lambda_1-\frac1d\Bigr)\le\frac43,
+\]
+that their own bound gives the same with $\lp$ in place of $\lambda_1$ and $2-\frac1{91}$ in place of $\frac43$, and that they do not expect the latter constant to be reducible to $\frac43$~\cite[Section~2]{FJ26}. From simulations on random regular graphs they suggest that both transitions are continuous, and they write: ``it's possible as well that the probability to be in an infinite healthy component has a continuous derivative at $\lambda=\lambda_{p^\complement}$ while the probability to be in an infinite infected component at $\lambda=\lambda_{p}$ does not. We leave both questions as interesting open problems.''
+
+The first question was answered in~\cite{Shm26}: for every $d\ge3$ no infinite infected component exists at $\lp$, no infinite healthy component exists at $\lc$, and
+\begin{equation}\label{eq:old}
+ \theta^{\mathrm{inf}}(\lambda)\le d\Bigl(\frac{2d}{d-2}\bigl(\rho(\lambda)-\rho(\lp)\bigr)\Bigr)^{1/3},\qquad\theta^{\mathrm{hea}}(\lambda)\le d\Bigl(\frac{2d}{d-2}\bigl(\rho(\lc)-\rho(\lambda)\bigr)\Bigr)^{1/3}
+\end{equation}
+on the percolating sides~\cite[Theorem~1.1]{Shm26}. The proof used Harris-type positive association~\cite{Har77}, a thinning inequality for positively associated invariant sets and the continuity of $\rho$; it gave no rate in $\lambda$ and no lower bound.
+
+In this paper we study the second question. In large degree the answer differs from the one suggested: neither percolation probability is differentiable at its threshold, because each of them is bounded below by a linear function on the percolating side. For the healthy transition this holds for $d\ge100$, and there the transition has the critical exponents of Bernoulli percolation on a tree. We also determine both thresholds to second order in $1/d$; the constant for $\lp$ is $\coth1=1.3130\ldots$, which is smaller than $\frac43$.
+
+\subsection{Results}
+The first theorem concerns all rates above $\lambda_1$. For a finite set $A$ of vertices let $(\xi^A_t)_{t\ge0}$ be the contact process started from $A$, let $\tau\le\infty$ be the time at which it dies out, let $J$ be its number of jumps and $V=\int_0^\tau|\xi^A_t|\,dt$.
+
+\begin{theorem}\label{thm:regular}
+Let $d\ge3$.
+\begin{enumerate}
+\item[(i)] For every $\lambda_0>\lambda_1$ there are positive constants $\eta,c,C,\varepsilon$ such that for all $\lambda$ with $|\lambda-\lambda_0|<\varepsilon$ and all finite nonempty sets $A$,
+\[
+ \E_\lambda\bigl[e^{\eta(J+V)};\ \tau<\infty\bigr]\le C\,e^{-c|A|}.
+\]
+\item[(ii)] For every event that depends on the states of finitely many vertices, its probability under the upper invariant law is a real analytic function of $\lambda$ on $(\lambda_1,\infty)$. Moreover $\rho'(\lambda)>0$ for $\lambda>\lambda_1$.
+\item[(iii)] There is a constant $C_d$ such that $\theta^{\mathrm{inf}}(\lambda)\le C_d(\lambda-\lp)^{1/3}$ for $\lp\le\lambda\le\lp+1$ and $\theta^{\mathrm{hea}}(\lambda)\le C_d(\lc-\lambda)^{1/3}$ for $0<\lambda\le\lc$.
+\end{enumerate}
+\end{theorem}
+
+Part (iii) is~\eqref{eq:old} together with the fact, contained in (ii), that $\rho$ is locally Lipschitz above $\lambda_1$. The passage from exponential moments of finite clusters to analyticity is the one used by Hermon and Hutchcroft for Bernoulli percolation on nonamenable graphs~\cite{HH21}.
+
+The second theorem reduces both percolation questions to the exponential rate at which a geodesic path has a single state. \phantomsection\label{def:23}Let $P_n$ be a set of $n$ consecutive vertices of a geodesic, and
+\[
+ q_n=\Pb(P_n\cap X_\lambda=\emptyset),\qquad u_n=\Pb(P_n\subset X_\lambda).
+\]
+
+\begin{theorem}\label{thm:geodesic}
+Let $d\ge3$.
+\begin{enumerate}
+\item[(i)] The limits $\gamma(\lambda)=\lim_nq_n^{1/n}$ and $\gamma_+(\lambda)=\lim_nu_n^{1/n}$ exist, and $q_n\le\gamma^n$, $u_n\le\gamma_+^n$ for all $n$. The function $\gamma$ is nonincreasing, and $\log\gamma$ is Lipschitz on every compact subset of $(\lambda_1,\infty)$. The function $\gamma_+$ is continuous on $(\lambda_1,\infty)$, and $\gamma_+(\lambda)\le(1-\varepsilon(\lambda,z))\,\gamma_+(z)$ for $0<\lambda<z$, with the positive number $\varepsilon(\lambda,z)$ of~\eqref{eq:bseps}.
+\item[(ii)] $\theta^{\mathrm{hea}}(\lambda)>0$ if and only if $(d-1)\gamma(\lambda)>1$, and $(d-1)\gamma(\lc)=1$.
+\item[(iii)] $\theta^{\mathrm{inf}}(\lambda)>0$ if and only if $(d-1)\gamma_+(\lambda)>1$, and $(d-1)\gamma_+(\lp)=1$.
+\item[(iv)] For every $n\ge1$, the probability that $o$ is joined to a vertex at distance $n$ by a path of healthy vertices is at most $2((d-1)\gamma)^n$, and the probability that it is joined to such a vertex by a path of infected vertices is at most $2((d-1)\gamma_+)^n$.
+\end{enumerate}
+\end{theorem}
+
+The strict monotonicity of $\gamma_+$ in (i) is a consequence of a theorem of Broman and Steif~\cite[Theorem~1.11]{BS06}, and the case of equality in (ii) uses the conditional association of van den Berg, H\"aggstr\"om and Kahn~\cite{BHK06}. In (iii) the case of equality occurs only at $\lambda=\lp$, where there is no percolation by~\cite{Shm26}.
+
+For the healthy transition let $\mathcal C$ be the healthy component of $o$, which is empty if $o$ is infected, and let $\mathrm{rad}(\mathcal C)$ be the largest distance from $o$ to a vertex of $\mathcal C$.
+
+\begin{theorem}\label{thm:healthy}
+\begin{enumerate}
+\item[(i)] Let $d\ge3$. Then $\lc\ge1-1/d$, and there is a constant $C_d$ such that
+\[
+ \theta^{\mathrm{hea}}(\lambda)\le C_d\,(\lc-\lambda)\qquad(0<\lambda<\lc),
+\]
+and, at $\lambda=\lc$, $\Pb(\mathrm{rad}(\mathcal C)\ge n)\le C_d/n$ and $\Pb(|\mathcal C|\ge N)\le C_dN^{-1/2}$ for all $n,N\ge1$.
+\item[(ii)] As $d\to\infty$,
+\[
+ \lc=1+\frac1{3d^2}+O\bigl(d^{-3}\bigr).
+\]
+\item[(iii)] Let $d\ge100$. Then
+\[
+ \theta^{\mathrm{hea}}(\lambda)\ge\frac{e^{-39/10}(d-2)}{d(d-1)}\,(\lc-\lambda)\qquad\Bigl(1-\frac2d\le\lambda<\lc\Bigr).
+\]
+In particular $\theta^{\mathrm{hea}}$ is not differentiable at $\lc$.
+\item[(iv)] Let $d\ge100$. There are positive constants $c,C$, depending on $d$, such that at $\lambda=\lc$
+\[
+ \frac cn\le\Pb(\mathrm{rad}(\mathcal C)\ge n)\le\frac Cn,\qquad\frac c{\sqrt N}\le\Pb(|\mathcal C|\ge N)\le\frac C{\sqrt N}
+\]
+for all $n,N\ge1$, and $c/(\lambda-\lc)\le\E|\mathcal C|\le C/(\lambda-\lc)$ for $\lc<\lambda\le\lc+1$.
+\end{enumerate}
+\end{theorem}
+
+The bound $\lc\ge1-1/d$ improves the lower bound $1-2/d$ of~\eqref{eq:FJ}. The exponents in (iv) are those of critical Bernoulli percolation on $\T$.
+
+\begin{theorem}\label{thm:infected}
+\begin{enumerate}
+\item[(i)] For $d\ge64$,
+\[
+ \frac1{d-1}\le\lambda_1\le\frac1{d-1}+\frac{37}{d^3}.
+\]
+\item[(ii)] For every fixed $\alpha>1$, as $d\to\infty$,
+\[
+ \rho\Bigl(\frac1d+\frac{\alpha}{d^2}\Bigr)=\frac{\alpha-1}{d}+O\bigl(d^{-2}\bigr).
+\]
+\item[(iii)] As $d\to\infty$,
+\[
+ d^2\Bigl(\lp-\frac1d\Bigr)\longrightarrow\coth1=\frac{e^2+1}{e^2-1}.
+\]
+\item[(iv)] There are a degree $d_0$ and, for $d\ge d_0$, a constant $c_d>0$ such that
+\[
+ \theta^{\mathrm{inf}}(\lambda)\ge c_d\,(\lambda-\lp)\qquad\Bigl(\lp<\lambda\le\frac1d+\frac{7}{5d^2}\Bigr).
+\]
+In particular, for $d\ge d_0$ the function $\theta^{\mathrm{inf}}$ is not differentiable at $\lp$.
+\end{enumerate}
+\end{theorem}
+
+The lower bound in (i) is due to Pemantle~\cite{Pem92}; we include the short proof. Parts (i) and (iii) give $d^2(\lambda_1-1/d)\to1$ and $d^2(\lp-1/d)\to\coth1$, so the two thresholds separate at the order $d^{-2}$. The degree $d_0$ in (iv) is not explicit.
+
+Finally, on the healthy side the cube root in~\eqref{eq:old} is far from the truth, since by Theorem~\ref{thm:healthy} the percolation probability is at most a constant times $\lc-\lambda$. Proposition~\ref{prop:sharp} shows that the exponent $1/3$ is nevertheless the best exponent that the thinning inequality of~\cite{Shm26} can give: for Bernoulli site percolation with the vertices that have three infinite arms removed, the two sides of the inequality are of the same order. This makes precise a remark in the last section of~\cite{Shm26}.
+
+\subsection{Methods}
+The proofs rest on a small number of exact identities. The first is a stationarity identity, Lemma~\ref{lem:stat}. It expresses the probability that a set is infected through the probabilities of its one-vertex modifications. For a single vertex and for an edge it gives closed formulas. For paths it gives, in the limit $d\to\infty$, a quadratic recursion whose generating function is explicit, and the constant $\coth1$ comes from the radius of convergence of this function. The second is a change of rate, Lemma~\ref{lem:tilt}: for $\lambda>1/(d-2)$ the probability that a set $A$ is healthy equals $x^{|A|}$ times a Laplace transform for the contact process at the smaller rate $\lambda x^2$, where $x=1/(\lambda(d-2))$; this rate is subcritical at the values of $\lambda$ near $1$ at which we use the identity in large degree. Near $\lambda=1$ this rate is of order $1/d^2$, and the subcritical process is a small perturbation of independent recoveries. Expanding the Laplace transform gives the term $1/(3d^2)$. A polymer representation with nonnegative weights gives the bound $q(A)\le e^{13/10}q(A_1)q(A_2)$ for a set $A$ cut at an edge into $A_1$ and $A_2$.
+
+Bounds of this last kind, in which the probability for a set is at most a constant times the product of the probabilities of its two parts, are what turn the geodesic criterion into a lower bound for the percolation probability, by a second moment computation on the tree. On the infected side the corresponding bound, Proposition~\ref{prop:icut}, is proved by following the infections that cross the cut edge. We use no inequality for disjoint occurrence; its place is taken by Lemma~\ref{lem:avoid}, which compares an infection that avoids a finite cluster with an independent infection. The upper bounds on the healthy side use the conditional association of~\cite{BHK06} to compare the healthy component with a branching process.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} contains the graphical representation and the general lemmas. Section~\ref{sec:finite} proves Theorem~\ref{thm:regular} and Section~\ref{sec:geodesic} proves Theorem~\ref{thm:geodesic}. Sections~\ref{sec:healthy-all}, \ref{sec:healthy-threshold} and~\ref{sec:healthy-cut} prove the parts of Theorem~\ref{thm:healthy}, and Sections~\ref{sec:infected-threshold} and~\ref{sec:infected-cut} prove Theorem~\ref{thm:infected}. Section~\ref{sec:sharp} is about the thinning inequality, Section~\ref{sec:numerics} reports numerical checks of some formulas, and Section~\ref{sec:open} lists open problems. The notation is collected in Appendix~\ref{app:notation}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Graphical representation}\label{sec:graphical}
+\phantomsection\label{def:2}For each ordered pair $(x,y)$ of adjacent vertices let $N_{xy}$ be a Poisson process of rate $\lambda$ on $\mathbb R$, the \emph{arrows} from $x$ to $y$, and for each vertex $x$ let $R_x$ be a Poisson process of rate $1$ on $\mathbb R$, the \emph{recovery marks} at $x$; all these processes are independent, and we call their points marks. An \emph{infection path} is a path in $V(\T)\times\mathbb R$ that moves forward in time along vertices without meeting a recovery mark and jumps from $x$ to $y$ at arrows from $x$ to $y$. For a set $A$ of vertices and $t\ge0$ let $\xi^A_t$ be the set of vertices $y$ such that an infection path leads from $(a,0)$ to $(y,t)$ for some $a\in A$. This is the contact process started from $A$; we write $\xi^v$ for $\xi^{\{v\}}$ and call it the infection from $(v,0)$. It \emph{survives} if $\xi^v_t\ne\emptyset$ for all $t$ and \emph{dies out} otherwise. Clearly $\xi^A_t=\bigcup_{a\in A}\xi^a_t$. As in~\cite{FJ26} we set
+\[
+ X_\lambda=\{v:\ \xi^v\text{ survives}\}.
+\]
+Reversing time and the direction of all arrows preserves the law of the marks. So $X_\lambda$ has the law of the set of vertices $v$ such that for every $t>0$ an infection path leads from time $-t$ to $(v,0)$, and this is the upper invariant law~\cite{Lig85}, \cite[Section~3]{Shm26}. For a finite set $A$ we write
+\[
+ q(A)=\Pb(A\cap X_\lambda=\emptyset)=\Pb(\xi^A\text{ dies out}),\qquad u(A)=\Pb(A\subset X_\lambda),
+\]
+with $q(\emptyset)=u(\emptyset)=1$. A vertex of $X_\lambda$ is \emph{infected} and a vertex outside $X_\lambda$ is \emph{healthy}. For a set $\mathsf D$ of vertices, the infection from $(v,t)$ \emph{inside} $\mathsf D$ is defined in the same way with infection paths that stay in $\mathsf D$; it uses only the marks inside $\mathsf D$, that is, the recovery marks at vertices of $\mathsf D$ and the arrows between vertices of $\mathsf D$. It is contained in the infection from $(v,t)$.
+
+\phantomsection\label{def:3}We write $b=d-1$. As in the introduction, $P_n$ is a set of $n$ consecutive vertices of a geodesic; by invariance the numbers $q_n=q(P_n)$ and $u_n=u(P_n)$ do not depend on the choice.
+
+\subsection{Association}
+An event is \emph{increasing in the marks} if it remains true when arrows are added and recovery marks are removed, and \emph{decreasing in the marks} if its complement is increasing. Two events that are both increasing or both decreasing in the marks are positively correlated; this is Harris' inequality for independent Poisson processes~\cite{Har77}, in the form used in~\cite[Section~3]{Shm26}. The event that an infection survives, inside $\T$ or inside a set $\mathsf D$, is increasing in the marks, and so is the event that a seed exits a domain. Consequently the law of $X_\lambda$ is positively associated, and so is the law of the healthy set. In particular, for finite sets $A,A'$,
+\begin{equation}\label{eq:assoc}
+ q(A\cup A')\ge q(A)\,q(A'),\qquad u(A\cup A')\ge u(A)\,u(A').
+\end{equation}
+Van den Berg, H\"aggstr\"om and Kahn proved a stronger property~\cite[Section~3, the theorem on the contact process and the display after it]{BHK06}: for every set $W$ of vertices, under the upper invariant law conditioned on all vertices of $W$ being healthy, two events that are both increasing or both decreasing in the states of the vertices outside $W$ are positively correlated. Their hypotheses, bounded recovery rates and bounded total infection rates, hold on $\T$. We use this for finite $W$ and events that depend on finitely many vertices.
+
+\subsection{Domains with ghosts}\label{sec:domains}
+\phantomsection\label{def:4}A \emph{domain} is a pair $(\mathsf D,\mathsf G)$, where $\mathsf D$ is a connected set of vertices and $\mathsf G$ is a finite set of vertices outside $\mathsf D$, the \emph{ghosts}, each adjacent to a vertex of $\mathsf D$. A ghost has exactly one neighbour in $\mathsf D$. A seed $v\in\mathsf D$ \emph{exits} if there are a time $t>0$ and a vertex $y$ in the infection from $(v,0)$ inside $\mathsf D$ at time $t$ such that an arrow from $y$ to a ghost occurs at time $t$. It \emph{succeeds} if it exits or the infection from $(v,0)$ inside $\mathsf D$ survives. For a finite set $S\subset\mathsf D$,
+\[
+ u_{\mathsf D}(S)=\Pb(\text{all vertices of }S\text{ succeed}),\qquad e_{\mathsf D}(S)=\Pb(\text{all vertices of }S\text{ exit}).
+\]
+For $\mathsf D=V(\T)$ and $\mathsf G=\emptyset$ we have $u_{\mathsf D}=u$. In the stationary contact process on $\mathsf D$ in which the ghosts are infected at all times, $u_{\mathsf D}(S)$ is the probability that $S$ is infected under the law obtained from the fully infected initial state, and $e_{\mathsf D}(S)$ is the same for the law obtained from the empty initial state; this is the content of the next lemma, which is the only form in which we use stationarity.
+
+\begin{lemma}\label{lem:stat}
+Let $(\mathsf D,\mathsf G)$ be a domain and $J\subset\mathsf D$ finite and nonempty. Then
+\[
+ |J|\,u_{\mathsf D}(J)=\lambda\sum_{x\in J}\ \sum_{w\sim x}\Pb\bigl(\text{all }y\in J\setminus\{x\}\text{ succeed},\ x\text{ does not succeed},\ w\text{ succeeds or }w\in\mathsf G\bigr),
+\]
+where $w$ runs over the neighbours of $x$ in $\mathsf D\cup\mathsf G$. The same identity holds with ``exit'' in place of ``succeed'' throughout. In particular,
+\[
+ |J|\,u(J)=\lambda\sum_{x\in J}\ \sum_{w\sim x}\Pb\bigl(J\setminus\{x\}\subset X_\lambda,\ x\notin X_\lambda,\ w\in X_\lambda\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $t\in\mathbb R$ let $\eta_t$ be the set of $v\in\mathsf D$ such that an infection path inside $\mathsf D$ ends at $(v,t)$ and either starts with an arrow from a ghost or, for every $T<t$, can be chosen to start at time $T$. The process $(\eta_t)$ is stationary. Reversing time and the direction of all arrows preserves the law of the marks and maps $\{J\subset\eta_0\}$ to the event that all vertices of $J$ succeed, so $\Pb(J\subset\eta_t)=u_{\mathsf D}(J)$ for all $t$, and the events in the statement correspond to events for $\eta_0$. Let $h>0$. The set $\eta_h$ is determined by $\eta_0$ and the marks in $(0,h]$, which are independent of $\eta_0$. The recovery marks at vertices of $J$ and the arrows into vertices of $J$ in $(0,h]$ form a Poisson process with total rate $c=|J|+\lambda\sum_{x\in J}\deg(x)$, where $\deg(x)$ is the number of neighbours in $\mathsf D\cup\mathsf G$. If there is no such mark, $J\subset\eta_h$ if and only if $J\subset\eta_0$. If there is exactly one and it is a recovery mark, $J\not\subset\eta_h$. If there is exactly one and it is an arrow from $w$ to $x$ at time $t$, then $J\subset\eta_h$ if and only if $J\setminus\{x\}\subset\eta_0$ and at least one of $x\in\eta_0$, $w\in\mathsf G$, $w\in\eta_{t-}$ holds; moreover $\Pb(w\in\eta_{t-},\,w\notin\eta_0)$ and $\Pb(w\in\eta_0,\,w\notin\eta_{t-})$ are $O(h)$. Two or more marks have probability $O(h^2)$. Hence
+\[
+ \Pb(J\subset\eta_h)=\Pb(J\subset\eta_0)(1-|J|h)+h\lambda\sum_{x\in J}\sum_{w\sim x}\Pb\bigl(J\setminus\{x\}\subset\eta_0,\ x\notin\eta_0,\ w\in\eta_0\cup\mathsf G\bigr)+O(h^2).
+\]
+The left side equals $\Pb(J\subset\eta_0)$. Dividing by $h$ and letting $h\to0$ gives the identity. For exits, define $\eta_t$ with the first alternative only.
+\end{proof}
+
+\subsection{Counting infection paths}\label{sec:green}
+\phantomsection\label{def:5}Let $A$ be the adjacency operator of $\T$ and
+\[
+ m_t(v,y)=e^{-t}\bigl(e^{\lambda tA}\bigr)_{vy},\qquad G(v,y)=\sum_{n\ge0}\lambda^n(A^n)_{vy}.
+\]
+An infection path from $(v,0)$ to $(y,t)$ is given by a walk $v=y_0,y_1,\dots,y_n=y$ and times $t_1<\dots<t_n$ in $(0,t)$ of arrows from $y_{i-1}$ to $y_i$, with no recovery mark on the vertical segments. For a given walk the arrow times have intensity $\lambda^n\,dt_1\cdots dt_n$, and the segments have total length $t$. So the expected number of infection paths from $(v,0)$ to $(y,t)$ is $m_t(v,y)$, and
+\begin{equation}\label{eq:mt}
+ \Pb(y\in\xi^v_t)\le m_t(v,y),\qquad\int_0^\infty m_t(v,y)\,dt=G(v,y).
+\end{equation}
+In particular the expected number of arrows from $y$ to a given neighbour at times $t$ with $y\in\xi^v_t$ is at most $\lambda G(v,y)$. Two infection paths with no common point use different arrows and disjoint segments of total length $2t$. The same computation shows that the expected number of pairs of infection paths with no common point, from $(v,0)$ to $(y,t)$ and from $(w,0)$ to $(z,t)$, satisfies
+\begin{equation}\label{eq:mt2}
+ \E\,\#\{\text{such pairs}\}\le m_t(v,y)\,m_t(w,z).
+\end{equation}
+These bounds hold a fortiori for paths inside a set $\mathsf D$.
+
+Assume $2\lambda\sqrt{d-1}<1$. Let $\beta$ be the sum of $\lambda^n$ over the walks of length $n\ge1$ from a vertex to a given neighbour that visit this neighbour only at the end. Such a walk either consists of one step, or steps to one of the other $d-1$ neighbours, returns for the first time, and continues with a walk of the same kind. So $\beta=\lambda+(d-1)\lambda\beta^2$, and $\beta$ is the smaller root,
+\begin{equation}\label{eq:green}
+ \beta=\frac{2\lambda}{1+\sqrt{1-4(d-1)\lambda^2}},\qquad G(v,y)=g\,\beta^{\,\mathrm{dist}(v,y)},\qquad g=\frac1{1-d\lambda\beta}.
+\end{equation}
+The formula for $G$ follows by cutting a walk from $v$ to $y$ at its returns to $v$ and at the first visits to the successive vertices of the geodesic from $v$ to $y$. If $\lambda\le2/d$ and $d\ge64$, then $4(d-1)\lambda^2\le1/4$, and therefore
+\begin{equation}\label{eq:greenbounds}
+ \beta\le1.08\,\lambda\le\frac3d,\qquad g\le\frac1{1-6/d}\le2 .
+\end{equation}
+
+\subsection{An infection that avoids another}
+The following lemma is our substitute for inequalities on disjoint occurrence.
+
+\begin{lemma}\label{lem:avoid}
+Let $(\mathsf D,\mathsf G)$ be a domain, possibly with $\mathsf G=\emptyset$, and let $A,B\subset\mathsf D$ be disjoint finite sets. For $a\in A$ let $\xi^a$ be the infection from $(a,0)$ inside $\mathsf D$, and let $\mathcal C$ be the set of points $(y,t)$ with $y\in\bigcup_{a\in A}\xi^a_t$. For $b\in B$ let $\eta^b_t$ be the set of vertices $y$ such that some infection path inside $\mathsf D$ from $(b,0)$ to $(y,t)$ has no point in $\mathcal C$. Let $\mathcal A$ be an event that is determined by the processes $(\xi^a)_{a\in A}$ and, for each $a$, by the times of the arrows to ghosts that leave from vertices of $\xi^a$. Then
+\begin{multline*}
+ \Pb\bigl(\mathcal A\cap\{\eta^b\text{ survives for all }b\in B\}\bigr)\\
+ \le\Pb(\mathcal A)\ \Pb\bigl(\text{the infection from }(b,0)\text{ inside }\mathsf D\text{ survives for all }b\in B\bigr).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Let $n^a_t$ be the number of arrows to ghosts up to time $t$ that leave from a vertex of $\xi^a$, and let $\xi^A_t=\bigcup_a\xi^a_t$. The process $\Sigma_t=((\xi^a_t)_{a\in A},(n^a_t)_{a\in A},(\eta^b_t)_{b\in B})$ is a Markov chain on a countable state space, with the following transitions. A vertex $y\in\xi^A_t$ is removed from all $\xi^a_t$ at rate $1$. For $y\in\xi^A_t$ and a neighbour $z\in\mathsf D$, at rate $\lambda$ the vertex $z$ is added to every $\xi^a_t$ that contains $y$ and removed from every $\eta^b_t$. For $y\in\xi^A_t$ and a neighbouring ghost, at rate $\lambda$ the counters $n^a$ with $y\in\xi^a_t$ increase by $1$. A vertex $y\in\mathsf D\setminus\xi^A_t$ is removed from all $\eta^b_t$ at rate $1$. For $y\in\mathsf D\setminus\xi^A_t$ and a neighbour $z\in\mathsf D\setminus\xi^A_t$, at rate $\lambda$ the vertex $z$ is added to every $\eta^b_t$ that contains $y$. The first three kinds of transitions are produced by the marks at the vertices of $\xi^A_t$ and the last two by the marks at the other vertices.
+
+Now take an independent copy of all marks and let $\tilde\eta^b$ be defined as $\eta^b$, with infection paths of the copy that have no point in $\mathcal C$, where $\mathcal C$ is still defined by the original marks. The process $\tilde\Sigma_t=((\xi^a_t),(n^a_t),(\tilde\eta^b_t))$ is a Markov chain with the same initial state and the same transition rates as $\Sigma$, because the last two kinds of transitions are now produced by the marks of the copy at the vertices outside $\xi^A_t$, which have the same rates. The number of jumps of either chain in a bounded time interval is finite, so the two chains have the same law. Each $\tilde\eta^b$ is contained in the infection from $(b,0)$ inside $\mathsf D$ defined by the copy, which is independent of $(\xi^a,n^a)_{a\in A}$. This gives the inequality.
+\end{proof}
+
+\subsection{A second moment bound}
+\begin{lemma}\label{lem:second}
+Let $\mathsf V$ be a random set of vertices of $\T$ whose law is invariant under the automorphisms of $\T$, and write $p(A)=\Pb(A\subset\mathsf V)$. Suppose that there are $\gamma_0>0$ and $C\ge1$ such that $p(P_n)\ge\gamma_0^n/C$ for all $n\ge1$ and $p(A)\le C\gamma_0^{|A|}$ whenever $A$ is the union of two geodesic paths with the same first vertex. Let $o'$ be a neighbour of $o$, and let $Z_n$ be the number of vertices $y$ at distance $n$ from $o$ such that the geodesic from $o$ to $y$ avoids $o'$ and is contained in $\mathsf V$. Put $\mu=(d-1)\gamma_0$. Then
+\[
+ \E Z_n\ge\frac{\gamma_0}{C}\mu^n,\qquad \E Z_n^2\le C\gamma_0\,\mu^{2n}\sum_{k=0}^n\mu^{-k},\qquad \Pb(Z_n>0)\ge\frac{\gamma_0}{C^3\sum_{k=0}^n\mu^{-k}} .
+\]
+If $\mu>1$, then $o$ lies in an infinite component of $\mathsf V$ with probability at least $\gamma_0(1-1/\mu)/C^3$.
+\end{lemma}
+
+\begin{proof}
+There are $(d-1)^n$ vertices $y$ as in the statement, and the geodesic to each has $n+1$ vertices, so $\E Z_n=(d-1)^np(P_{n+1})\ge(d-1)^n\gamma_0^{n+1}/C$. For $0\le k\le n$ there are at most $(d-1)^{2n-k}$ ordered pairs $(y,y')$ whose geodesics from $o$ have exactly $k$ common edges, and the union of the two geodesics has $2n-k+1$ vertices. Hence $\E Z_n^2\le\sum_{k=0}^n(d-1)^{2n-k}C\gamma_0^{2n-k+1}$. The third bound is $\Pb(Z_n>0)\ge(\E Z_n)^2/\E Z_n^2$. The events $\{Z_n>0\}$ decrease in $n$, and on their intersection $\mathsf V$ contains an infinite path from $o$, because $\T$ is locally finite. If $\mu>1$ the third bound is at least $\gamma_0(1-1/\mu)/C^3$ for every $n$.
+\end{proof}
+
+\section{Finite infections above the survival threshold}\label{sec:finite}
+
+\phantomsection\label{def:6}For a finite nonempty set $A$ let $\tau$ be the time at which $\xi^A$ dies out, $\tau=\infty$ if it survives. On $\{\tau<\infty\}$ let $N_+$ be the number of infections, that is, of jumps of $(\xi^A_t)$ that add a vertex, let $J=2N_++|A|$ be the total number of jumps, and let $V=\int_0^\tau|\xi^A_t|\,dt$. For a finite set $S$ let $B(S)$ be the number of ordered pairs $(x,y)$ of adjacent vertices with $x\in S$ and $y\notin S$, and $k(S)$ the number of components of $S$. Counting the edges at the vertices of $S$ gives
+\begin{equation}\label{eq:forest}
+ B(S)=(d-2)|S|+2k(S),\qquad (d-2)|S|\le B(S)\le d|S| .
+\end{equation}
+
+\subsection{Survival in a branch}
+For a vertex $v$ and a neighbour $w$, the \emph{branch} $\mathsf B(v,w)$ consists of $v$ and all vertices that are nearer to $w$ than to $v$. \phantomsection\label{def:7}Let $\sigma(\lambda)$ be the probability that the infection from $(v,0)$ inside $\mathsf B(v,w)$ survives.
+
+\begin{lemma}\label{lem:branch}
+For $d\ge3$ and $\lambda>\lambda_1$ we have $\sigma(\lambda)>0$, and $\sigma$ is nondecreasing.
+\end{lemma}
+
+\begin{proof}
+Monotonicity follows by thinning the arrows. Let $\lambda_2$ be the supremum of the rates at which almost surely $o\notin\xi^o_t$ for all large $t$. Then $\lambda_1<\lambda_2$. For $d\ge4$ this is due to Pemantle~\cite[Theorem~2.2(ii)--(iv)]{Pem92}, and for $d=3$ to Liggett~\cite{Lig96} and Stacey~\cite{Sta96}; the proof of~\cite[Lemma~3.1]{Shm26} explains how the thresholds of these papers are related. Take $\lambda'$ with $\lambda_1<\lambda'<\min(\lambda,\lambda_2)$ and work at rate $\lambda'$. With positive probability $\xi^o$ survives, and then there are an integer $n$ and a finite set $F$ with $\xi^o_n=F$ and $o\notin\xi^o_t$ for all $t\ge n$. So for some $n$ and $F$ this event has positive probability. On it, no infection path after time $n$ passes through $o$, and $\xi^o_t$ is, for $t\ge n$, the union over the $d$ components $\mathsf H$ of $\T\setminus\{o\}$ of the infections from $(F\cap\mathsf H)\times\{n\}$ inside $\mathsf H$. Hence for some component $\mathsf H$ and some $y\in\mathsf H$ the infection from $(y,0)$ inside $\mathsf H$ survives with positive probability. Let $w$ be the neighbour of $o$ in $\mathsf H$. With positive probability $y$ belongs at time $1$ to the infection from $(w,0)$ inside $\mathsf H$, and by the Markov property this infection survives with positive probability. Since $\mathsf H\subset\mathsf B(o,w)$ and an arrow from $o$ to $w$ before the first recovery of $o$ has positive probability, $\sigma(\lambda')>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:branches}
+Let $A$ be finite and nonempty and $\varkappa=(d-2)/d$. There are a set $A'\subset A$ with $|A'|\ge\varkappa|A|$ and neighbours $w_a$ of the vertices $a\in A'$ such that the branches $\mathsf B(a,w_a)$, $a\in A'$, are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the smallest subtree that contains $A$. Then $\sum_{y\in H}(\deg_H(y)-2)=-2$, so the number of edges from $H$ to its complement is $(d-2)|H|+2$. A vertex of $H\setminus A$ has degree at least $2$ in $H$ and accounts for at most $d-2$ of these edges. So at least $(d-2)|A|+2$ of them start in $A$, and since a vertex accounts for at most $d$, at least $\varkappa|A|$ vertices $a\in A$ have a neighbour $w_a\notin H$. The vertices nearer to $w_a$ than to $a$ form a component of $\T\setminus H$ that is attached to $H$ at $a$ only, and these components are disjoint for different $a$.
+\end{proof}
+
+\subsection{Exponential moments}
+\begin{proposition}\label{prop:expmom}
+Let $d\ge3$ and $\lambda_0>\lambda_1$. There are positive constants $\eta,c,C,\varepsilon$, with $\varepsilon<\lambda_0-\lambda_1$, such that for all $\lambda$ with $|\lambda-\lambda_0|<\varepsilon$ and all finite nonempty $A$,
+\begin{equation}\label{eq:expmom}
+ \E_\lambda\bigl[e^{\eta(J+V)};\ \tau<\infty\bigr]\le C\,e^{-c|A|}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{One block of time, at rate $\lambda_0$.} Let $\sigma=\sigma(\lambda_0)$, $b_0=-\varkappa\log(1-\sigma/4)$ and fix $\varsigma\in(0,b_0/4)$ and an integer $M$ with $e^{-2\varsigma M}\le1/2$. Let $\zeta$ be the infection from $(v,0)$ inside a branch. Whenever $1\le|\zeta_n|\le M$ at an integer time $n$, with probability at least $((1-e^{-1})e^{-d\lambda_0})^M$ every vertex of $\zeta_n$ has a recovery mark and no outgoing arrow in $(n,n+1]$, and then $\zeta_{n+1}=\emptyset$. By the conditional Borel--Cantelli lemma, on the event that $\zeta$ survives we have $|\zeta_n|>M$ for all large integers $n$. So there is an integer $T\ge1$ with $\Pb(|\zeta_T|\ge M)\ge\sigma/2$. Let $A$ have $n$ elements. By Lemma~\ref{lem:branches} the set $\xi^A_T$ contains at least $\varkappa n$ independent copies of $\zeta_T$ in disjoint branches, so
+\[
+ \E\,e^{-2\varsigma|\xi^A_T|}\le\bigl(1-\tfrac\sigma2(1-e^{-2\varsigma M})\bigr)^{\varkappa n}\le e^{-b_0n}.
+\]
+Let $D_T$ be the number of jumps of $\xi^A$ in $[0,T]$ plus $\int_0^T|\xi^A_t|\,dt$. Infections occur at rate $\lambda_0B(\xi_t)\le d\lambda_0|\xi_t|$, so the number of infections up to time $T$ is dominated by $\mathsf Y_T-n$, where $\mathsf Y$ is a pure birth process from $n$ with birth rate $d\lambda_0$ per individual. Then $|\xi_t|\le\mathsf Y_T$ on $[0,T]$, there are at most $\mathsf Y_T$ recoveries, and $D_T\le(2+T)\mathsf Y_T$. The variable $\mathsf Y_T$ is a sum of $n$ independent geometric variables with parameter $e^{-d\lambda_0T}$, so there is $\eta_0>0$ with $\E e^{2\eta_0D_T}\le e^{(b_0-4\varsigma)n}$ for all $n$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:block}
+ \E^A\bigl[e^{\eta_0D_T-\varsigma|\xi_T|}\bigr]\le e^{-2\varsigma|A|}.
+\end{equation}
+
+\emph{Iteration.} Let $f(S)=e^{-\varsigma|S|}$ for $S\ne\emptyset$ and $f(\emptyset)=0$, and let $D_{jT}$ be the number of jumps plus the integral of $|\xi_t|$ over $[0,jT]$. By~\eqref{eq:block}, $\E^A[e^{\eta_0D_T}f(\xi_T)]\le e^{-\varsigma}f(A)$ and $\E^A[e^{\eta_0D_T};\xi_T=\emptyset]\le e^{-\varsigma}f(A)$. By the Markov property and induction, $\E^A[e^{\eta_0D_{jT}}f(\xi_{jT})]\le e^{-j\varsigma}f(A)$, and
+\[
+ \E^A\bigl[e^{\eta_0D_{(j+1)T}};\ \xi_{jT}\ne\emptyset,\ \xi_{(j+1)T}=\emptyset\bigr]\le e^{-\varsigma}\,\E^A\bigl[e^{\eta_0D_{jT}}f(\xi_{jT})\bigr]\le e^{-(j+1)\varsigma}f(A).
+\]
+On $\{\tau<\infty\}$ exactly one of these events occurs, and on it $J+V\le D_{(j+1)T}$. Summing over $j\ge0$ gives $\E_{\lambda_0}[e^{\eta_0(J+V)};\tau<\infty]\le C e^{-\varsigma|A|}$ with $C=1/(e^{\varsigma}-1)$.
+
+\emph{Other rates.} The contact process from a finite set is a Markov chain, and on $\{\tau<\infty\}$ it makes finitely many jumps. Comparing jump rates and holding times at two rates $z,\lambda>0$ gives, for every nonnegative function $\Phi$ of the path up to time $\tau$,
+\begin{equation}\label{eq:LR}
+ \E_z\bigl[\Phi;\ \tau<\infty\bigr]=\E_{\lambda}\Bigl[\Phi\,\Bigl(\frac z{\lambda}\Bigr)^{N_+}\exp\Bigl(-(z-\lambda)\int_0^\tau B(\xi_t)\,dt\Bigr);\ \tau<\infty\Bigr].
+\end{equation}
+Indeed each infection has rate $z$ in place of $\lambda$, each recovery has rate $1$ in both, and the total jump rate in the state $S$ is $|S|+zB(S)$ in place of $|S|+\lambda B(S)$. Let $\varepsilon>0$ be so small that $\varepsilon<\lambda_0-\lambda_1$, $\log(1+\varepsilon/\lambda_0)\le\eta_0/2$ and $\varepsilon d\le\eta_0/2$. For $|z-\lambda_0|<\varepsilon$ the density in~\eqref{eq:LR} with $\lambda=\lambda_0$ is at most $e^{(\eta_0/2)(J+V)}$, by $N_+\le J$ and $B(\xi_t)\le d|\xi_t|$. Taking $\Phi=e^{(\eta_0/2)(J+V)}$ proves~\eqref{eq:expmom} with $\eta=\eta_0/2$ and $c=\varsigma$.
+\end{proof}
+
+\subsection{Analyticity}
+\begin{proposition}\label{prop:analytic}
+Let $d\ge3$. For every finite set $A$ the function $\lambda\mapsto q_\lambda(A)$ is real analytic on $(\lambda_1,\infty)$. More precisely, with $\lambda_0,\varepsilon,C,c$ as in Proposition~\ref{prop:expmom}, it extends to a holomorphic function on the disc $\{z\in\mathbb C:|z-\lambda_0|<\varepsilon\}$ with $|q_z(A)|\le Ce^{-c|A|}$ for $A\ne\emptyset$. Consequently the probability under the upper invariant law of every event that depends on finitely many vertices is real analytic on $(\lambda_1,\infty)$, and $\rho'(\lambda)>0$ there.
+\end{proposition}
+
+\begin{proof}
+For complex $z$ with $|z-\lambda_0|<\varepsilon$ define $q_z(A)$ by the right side of~\eqref{eq:LR} with $\Phi=1$ and $\lambda=\lambda_0$. The integrand is entire in $z$, and its modulus is at most $e^{\eta(J+V)}$ by the choice of $\varepsilon$. By~\eqref{eq:expmom}, $q_z(A)$ is holomorphic in the disc and bounded as stated, and for real $z$ it is the probability of extinction at rate $z$. An event that depends on the states of the vertices of a finite set $W$ has a probability that is a finite linear combination of the numbers $q(A)$, $A\subset W$, by inclusion and exclusion.
+
+For the derivative of $\rho=1-q(\{o\})$, let $h>0$ and add to the graphical representation independent arrows of rate $h$ on every ordered pair of neighbours; the infection from $(o,0)$ that uses all arrows has the law of the process at rate $\lambda+h$ and contains the one at rate $\lambda$. Fix a neighbour $w$ of $o$ and consider the following events: no arrow of the first kind leaves $o$ in $[0,1]$; $o$ has no recovery mark in $[0,1/2]$ and has one in $(1/2,3/4]$; $w$ has no recovery mark in $[0,1]$; an added arrow from $o$ to $w$ occurs in $[0,1/4]$. They are independent, with probabilities $e^{-d\lambda}$, $e^{-1/2}(1-e^{-1/4})$, $e^{-1}$ and $1-e^{-h/4}$. On their intersection the infection at rate $\lambda$ dies out and $w$ is infected at time $1$ at rate $\lambda+h$. The infection from $(w,1)$ at rate $\lambda$ survives with probability $\rho(\lambda)$, independently of the marks before time $1$. Hence
+\[
+ \rho(\lambda+h)-\rho(\lambda)\ge e^{-d\lambda-3/2}(1-e^{-1/4})\,(1-e^{-h/4})\,\rho(\lambda),
+\]
+and dividing by $h$ and letting $h\to0$ gives $\rho'(\lambda)\ge e^{-d\lambda-3/2}(1-e^{-1/4})\rho(\lambda)/4>0$ for $\lambda>\lambda_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:lipschitz}
+Let $d\ge3$ and let $K\subset(\lambda_1,\infty)$ be a compact interval. There is $C_K$ such that for all $\lambda,z\in K$ and all finite $A$,
+\[
+ \bigl|\log q_z(A)-\log q_\lambda(A)\bigr|\le C_K\,|A|\,|z-\lambda|,\qquad \bigl|\rho(z)-\rho(\lambda)\bigr|\le C_K|z-\lambda| .
+\]
+\end{proposition}
+
+\begin{proof}
+The second bound follows from the first with $A=\{o\}$, or from Proposition~\ref{prop:analytic}. It suffices to prove the first for $\lambda,z$ in an interval $(\lambda_0-\varepsilon,\lambda_0+\varepsilon)$ as in Proposition~\ref{prop:expmom}. By Proposition~\ref{prop:analytic} we may differentiate~\eqref{eq:LR} with $\Phi=1$ under the expectation, which gives
+\[
+ \frac{d}{d\lambda}q_\lambda(A)=\E_\lambda\Bigl[\frac{N_+}{\lambda}-\int_0^\tau B(\xi_t)\,dt;\ \tau<\infty\Bigr],\qquad\Bigl|\frac{d}{d\lambda}q_\lambda(A)\Bigr|\le\Bigl(\frac1\lambda+d\Bigr)\E_\lambda\bigl[J+V;\ \tau<\infty\bigr].
+\]
+If every vertex of $A$ has a recovery mark before its first outgoing arrow, then $\xi^A$ dies out; so $q_\lambda(A)\ge(1+d\lambda)^{-|A|}$. By Jensen's inequality for the law conditioned on $\{\tau<\infty\}$ and by~\eqref{eq:expmom},
+\[
+ \E_\lambda\bigl[J+V\mid\tau<\infty\bigr]\le\frac1\eta\log\frac{C}{q_\lambda(A)}\le\frac{\log C+|A|\log(1+d\lambda)}{\eta}.
+\]
+Hence $|\frac{d}{d\lambda}\log q_\lambda(A)|\le C'|A|$ on the interval, with $C'$ independent of $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Part (i) is Proposition~\ref{prop:expmom}, and part (ii) is Proposition~\ref{prop:analytic}. For (iii), both thresholds are larger than $\lambda_1$~\cite[Theorems~2.1 and~2.4]{FJ26}. The interval $[\lp,\lp+1]$ is a compact subset of $(\lambda_1,\infty)$, so $\rho(\lambda)-\rho(\lp)\le C(\lambda-\lp)$ there by Proposition~\ref{prop:lipschitz}, and the first bound of~\cite[Theorem~1.1]{Shm26} gives the claim for $\theta^{\mathrm{inf}}$. In the same way the second bound gives the claim for $\theta^{\mathrm{hea}}$ on an interval $[\lc-\eta,\lc]$ with $\lc-\eta>\lambda_1$, and for $\lambda<\lc-\eta$ we use $\theta^{\mathrm{hea}}\le1\le((\lc-\lambda)/\eta)^{1/3}$.
+\end{proof}
+
+\section{The geodesic rates}\label{sec:geodesic}
+
+\subsection{Existence and regularity}
+By~\eqref{eq:assoc}, $q_{n+m}\ge q_nq_m$ and $u_{n+m}\ge u_nu_m$. By Fekete's lemma the limits
+\phantomsection\label{def:8}
+\begin{equation}\label{eq:supermult}
+ \gamma=\lim_{n\to\infty}q_n^{1/n}=\sup_nq_n^{1/n},\qquad\gamma_+=\lim_{n\to\infty}u_n^{1/n}=\sup_nu_n^{1/n}
+\end{equation}
+exist, and $q_n\le\gamma^n$, $u_n\le\gamma_+^n$ for all $n$. Thinning the arrows couples the infected sets at two rates monotonically, so $q_n$ and $\gamma$ are nonincreasing in $\lambda$ and $u_n$ and $\gamma_+$ are nondecreasing. For $\lambda\le\lambda_1$ we have $\gamma=1$ and $\gamma_+=0$, and for $\lambda>\lambda_1$ we have $0<\rho\le\gamma_+$ and $(1+d\lambda)^{-1}\le q_1\le\gamma<1$, the last by Proposition~\ref{prop:expmom}. By Proposition~\ref{prop:lipschitz}, for every compact interval $K\subset(\lambda_1,\infty)$ and $\lambda,z\in K$,
+\begin{equation}\label{eq:gammalip}
+ \bigl|\log\gamma(z)-\log\gamma(\lambda)\bigr|\le C_K|z-\lambda| .
+\end{equation}
+
+\begin{lemma}\label{lem:firstmoment}
+For all $n\ge1$ the probability that $o$ is joined to a vertex at distance $n$ by a path of healthy vertices is at most $2((d-1)\gamma)^n$, and the probability that it is joined to such a vertex by a path of infected vertices is at most $2((d-1)\gamma_+)^n$. In particular $\theta^{\mathrm{hea}}>0$ implies $(d-1)\gamma\ge1$ and $\theta^{\mathrm{inf}}>0$ implies $(d-1)\gamma_+\ge1$.
+\end{lemma}
+
+\begin{proof}
+There are $d(d-1)^{n-1}$ geodesic paths from $o$ with $n+1$ vertices, and each consists of healthy vertices with probability $q_{n+1}\le\gamma^{n+1}$. Since $d\gamma/(d-1)\le2$ the first bound follows, and the second is proved in the same way. If $\theta^{\mathrm{hea}}>0$ the first probability is at least $\theta^{\mathrm{hea}}$ for every $n$.
+\end{proof}
+
+Throughout the rest of this section we fix a neighbour $o'$ of $o$. A \emph{descendant} of a vertex $v$ is a vertex $y$ such that the geodesic from $y$ to $o'$ passes through $v$; the vertex $v$ is a descendant of itself, and the \emph{relative depth} of $y$ below $v$ is their distance. The descendants of $v$ at relative depth $1$ are its $b$ children.
+
+\subsection{Healthy percolation from the rate}
+\begin{proposition}\label{prop:hblocks}
+If $(d-1)\gamma(\lambda)>1$, then $\theta^{\mathrm{hea}}(\lambda)>0$.
+\end{proposition}
+
+\begin{proof}
+For a finite set $S$ and $l\ge1$ let $\mathcal E^{(l)}(S)$ be the event that $\xi^S$ dies out and never contains a vertex at distance $l$ or more from $S$, and let $q^{(l)}(S)$ be its probability. The event is decreasing in the marks. It is determined by the recovery marks at the vertices within distance $l-1$ of $S$ and by the arrows that start at these vertices. An infection that dies out visits finitely many vertices, so $q^{(l)}(S)\uparrow q(S)$ as $l\to\infty$.
+
+Choose $k$ with $bq_k^{1/k}>1$, then $l$ such that $c=q^{(l)}(P_k)^{1/k}$ satisfies $bc>1$, and let $m>2l+k$. For a descendant $v$ of $o$ and a descendant $w$ of $v$ at relative depth $m$ let $\pi(v,w)$ be the set of the $m$ vertices other than $v$ on the geodesic from $v$ to $w$. For $1\le i\le\lfloor(m-2l)/k\rfloor$ let $S_i$ be the set of vertices of $\pi(v,w)$ at relative depths $l+(i-1)k+1,\dots,l+ik$. These depths are at most $m-l$, so the vertices within distance $l-1$ of $S_i$ are descendants of $v$ at relative depths between $2$ and $m-1$. Fewer than $2l+k$ vertices of $\pi(v,w)$ are in no $S_i$; for such a vertex $y$ let $\mathcal F_y$ be the event that the first mark among the recovery marks at $y$ and the arrows out of $y$ after time $0$ is a recovery mark. It has probability $1/(1+d\lambda)$ and is decreasing in the marks. Let
+\[
+ \mathcal G(v,w)=\bigcap_i\mathcal E^{(l)}(S_i)\cap\bigcap_y\mathcal F_y .
+\]
+On $\mathcal G(v,w)$ the infection from $\pi(v,w)$, which is the union of the infections from the sets $S_i$ and from the vertices $y$, dies out, so all vertices of $\pi(v,w)$ are healthy. By Harris' inequality,
+\[
+ \Pb\bigl(\mathcal G(v,w)\bigr)\ge c^{\,k\lfloor(m-2l)/k\rfloor}(1+d\lambda)^{-(2l+k)}\ge c^m(1+d\lambda)^{-(2l+k)} .
+\]
+The event $\mathcal G(v,w)$ is determined by the recovery marks at the descendants of $v$ at relative depths $1,\dots,m$ and by the arrows that start at these vertices. For different vertices $v$ whose distance from $o$ is a multiple of $m$ these sets of marks are disjoint. Hence the following is a Galton--Watson process: generation $0$ is $\{o\}$, and generation $j+1$ consists of the vertices $w$ at relative depth $m$ below a vertex $v$ of generation $j$ for which $\mathcal G(v,w)$ occurs. The mean number of children is at least $(bc)^m(1+d\lambda)^{-(2l+k)}$, which is larger than $1$ if $m$ is large, and the number of children is at most $b^m$. So the process survives with positive probability, and when it survives the union of the sets $\pi(v,w)$ along an infinite line of descent is an infinite path of healthy vertices. Hence an infinite healthy component exists with positive probability. By invariance every vertex lies in one with the same probability, which is therefore positive.
+\end{proof}
+
+\subsection{Infected percolation from the rate}
+\begin{proposition}\label{prop:iblocks}
+If $(d-1)\gamma_+(\lambda)>1$, then $\theta^{\mathrm{inf}}(\lambda)>0$.
+\end{proposition}
+
+An infected vertex is one whose infection survives, and survival cannot be decided inside a finite set. In the proof we therefore set aside, at regular depths, subtrees in which the infections of a block can survive and which no later block uses.
+
+\begin{proof}
+We have $\lambda>\lambda_1$, since $\gamma_+>0$. Let $\sigma=\sigma(\lambda)>0$ be the probability of Lemma~\ref{lem:branch} and $\varkappa=(d-2)/d$.
+
+\emph{Reserved subtrees.} For every descendant $z$ of $o$ fix one child $c_*(z)$. Choose $K\ge1$ with $b(1-1/b)^{1/K}\gamma_+>1$. A descendant of $o$ is \emph{reserved} if the geodesic from $o$ to it contains a vertex $c_*(z)$ with the distance from $o$ to $z$ divisible by $K$, and \emph{free} otherwise. All descendants of a reserved vertex are reserved. A free vertex has $b-1$ free children if its distance from $o$ is divisible by $K$, and $b$ free children otherwise; in both cases it has a free child. Put $p_0=(\lambda/(1+\lambda))^{K+2}\sigma$.
+
+\emph{Constants.} Choose $k$ and $\varepsilon>0$ such that $c=(u_k-k\varepsilon)^{1/k}$ satisfies $b(1-1/b)^{1/K}c>1$, and $M$ with $(1-p_0)^{\varkappa M}\le\varepsilon/3$. On the event that $\xi^o$ survives, $|\xi^o_n|\to\infty$ along the integers; this was shown for the infection inside a branch in the proof of Proposition~\ref{prop:expmom}, and the argument is the same. So there is an integer $T$ with $\Pb(\xi^o\text{ survives},\ |\xi^o_T|<M)\le\varepsilon/3$. The infection $\xi^o$ visits finitely many vertices up to time $T$, so there is $R$ such that with probability at least $1-\varepsilon/3$ it stays within distance $R$ of $o$ up to time $T$. Let $l=R+K+2$ and let $m>2l+k$ be a multiple of $K$.
+
+\emph{Blocks.} Let $v$ be a free vertex whose distance from $o$ is a multiple of $m$. Let $W(v)$ be the set of free descendants of $v$ at relative depth $m$; it has $b^m(1-1/b)^{m/K}$ elements. Let $\tilde{\mathsf D}(v)$ be the set of descendants of $v$ that are not descendants of a vertex of $W(v)$. It contains all descendants of $v$ at relative depth less than $m$, and all descendants of those reserved vertices that are descendants of $v$ at relative depth at most $m$. For $w\in W(v)$ let $\pi(v,w)$ be the set of the $m$ vertices other than $w$ on the geodesic from $v$ to $w$, and let $\mathcal G(v,w)$ be the event that for every $y\in\pi(v,w)$ the infection from $(y,0)$ inside $\tilde{\mathsf D}(v)$ survives. On this event $\pi(v,w)\subset X_\lambda$.
+
+\emph{A single vertex.} Let $y\in\pi(v,w)$, and let $z$ be the last vertex on the geodesic from $v$ to $y$ whose relative depth is divisible by $K$. The path from $y$ to $z$ and then to $c_*(z)$ has at most $K$ edges and lies in $\tilde{\mathsf D}(v)$, and so do all descendants of $c_*(z)$. With probability at least $(\lambda/(1+\lambda))^K$ each vertex of this path except the last sends an arrow to the next one before its first recovery mark, counted from the time at which it becomes infected. Given this, by the strong Markov property the infection from $c_*(z)$ inside the set of its descendants survives with probability at least $\sigma$, because this set contains a branch $\mathsf B(c_*(z),\cdot)$. So the infection from $(y,0)$ inside $\tilde{\mathsf D}(v)$ survives with probability at least $p_0$.
+
+\emph{Large sets.} Let $S\subset\tilde{\mathsf D}(v)$ be a finite set of vertices at relative depths between $1$ and $m-K-2$. We claim that the infection from $S$ inside $\tilde{\mathsf D}(v)$ dies out with probability at most $(1-p_0)^{\varkappa|S|}$. Take $A'\subset S$ and the neighbours $w_a$ from Lemma~\ref{lem:branches}. It suffices to find, for each $a\in A'$, a path $a=x_0,x_1,\dots,x_j$ in $\mathsf B(a,w_a)\cap\tilde{\mathsf D}(v)$ with $j\le K+2$ and $x_j$ reserved: the infections from the vertices $a\in A'$ inside the disjoint sets $\mathsf B(a,w_a)\cap\tilde{\mathsf D}(v)$ are independent, and as in the previous step each survives with probability at least $p_0$. Suppose first that $w_a$ is a child of $a$. If $w_a$ is reserved, the path is $a,w_a$. Otherwise $w_a$ is free at relative depth at most $m-K-1$; we descend from $w_a$ through free children, at most $K-1$ steps, to a free vertex $z$ whose relative depth is divisible by $K$ and at most $m-2$, and end the path with $c_*(z)$. Suppose now that $w_a$ is the parent of $a$; it is a descendant of $v$, since $a\ne v$. Let $a'\ne a$ be another child of $w_a$. If $a'$ is reserved, the path is $a,w_a,a'$. Otherwise $a'$ is free at relative depth at most $m-K-2$, and we continue from $a'$ as in the first case. In all cases $j\le K+2$, the free vertices of the path have relative depth less than $m$, and the path stays in $\mathsf B(a,w_a)$.
+
+\emph{Segments.} Let $Q\subset\pi(v,w)$ consist of $k$ consecutive vertices at relative depths between $l$ and $m-l$. We claim that
+\begin{equation}\label{eq:Qreg}
+ \Pb\bigl(\text{for every }y\in Q\text{ the infection from }(y,0)\text{ inside }\tilde{\mathsf D}(v)\text{ survives}\bigr)\ge u_k-k\varepsilon .
+\end{equation}
+For $y\in Q$ let $\mathcal L_y$ be the event that $\xi^y$ stays within distance $R$ of $y$ up to time $T$ and $|\xi^y_T|\ge M$. Then $\Pb(y\in X_\lambda,\ \mathcal L_y^c)\le2\varepsilon/3$. The vertices within distance $R$ of $y$ are descendants of $v$ at relative depths between $1$ and $m-K-2$, so they lie in $\tilde{\mathsf D}(v)$, and on $\mathcal L_y$ the infection from $(y,0)$ inside $\tilde{\mathsf D}(v)$ coincides with $\xi^y$ up to time $T$. Let $\mathcal N_y$ be the event that $\mathcal L_y$ occurs and the infection from $\xi^y_T\times\{T\}$ inside $\tilde{\mathsf D}(v)$ dies out. By the Markov property at time $T$ and the previous step, $\Pb(\mathcal N_y)\le(1-p_0)^{\varkappa M}\le\varepsilon/3$. If $Q\subset X_\lambda$ and, for every $y\in Q$, $\mathcal L_y$ occurs and $\mathcal N_y$ does not, then the event in~\eqref{eq:Qreg} occurs. This proves~\eqref{eq:Qreg}.
+
+\emph{Conclusion.} For $1\le i\le\lfloor(m-2l)/k\rfloor$ let $Q_i$ be the set of vertices of $\pi(v,w)$ at relative depths $l+(i-1)k,\dots,l+ik-1$; fewer than $2l+k$ vertices of $\pi(v,w)$ are in no $Q_i$. Survival of an infection inside $\tilde{\mathsf D}(v)$ is increasing in the marks, so by Harris' inequality, \eqref{eq:Qreg} and the bound for single vertices,
+\[
+ \Pb\bigl(\mathcal G(v,w)\bigr)\ge(u_k-k\varepsilon)^{\lfloor(m-2l)/k\rfloor}p_0^{\,2l+k}\ge c^m\,p_0^{\,2l+k}.
+\]
+The event $\mathcal G(v,w)$ is determined by the marks inside $\tilde{\mathsf D}(v)$. If $v'\ne v$ is another free vertex whose distance from $o$ is a multiple of $m$, then $\tilde{\mathsf D}(v)$ and $\tilde{\mathsf D}(v')$ are disjoint: either neither vertex is a descendant of the other, or one of them, say $v'$, is a descendant of a vertex of $W(v)$. As in the proof of Proposition~\ref{prop:hblocks} we obtain a Galton--Watson process in which the children of $v$ are the vertices $w\in W(v)$ for which $\mathcal G(v,w)$ occurs. Its mean number of children is at least $(b(1-1/b)^{1/K}c)^mp_0^{2l+k}$, which is larger than $1$ for large $m$. When the process survives, the sets $\pi(v,w)$ along an infinite line of descent form an infinite path of infected vertices from $o$. So $\theta^{\mathrm{inf}}>0$.
+\end{proof}
+
+\subsection{Strict monotonicity of the infected rate}
+Broman and Steif~\cite[Theorem~1.11]{BS06} proved that for $0<\lambda<z$ there is $\varepsilon>0$ with the following property: the upper invariant law at rate $\lambda$ is stochastically dominated by the law of the set obtained from $X_z$ by deleting each of its vertices independently with probability $\varepsilon$. For every finite set $A$ this gives
+\begin{equation}\label{eq:bs}
+ u_\lambda(A)\le(1-\varepsilon)^{|A|}u_z(A),\qquad\text{hence}\qquad\gamma_+(\lambda)\le(1-\varepsilon)\,\gamma_+(z).
+\end{equation}
+We need the dependence of $\varepsilon$ on $z-\lambda$, and it can be read from their proof. They apply~\cite[Proposition~4.1]{BS06} to the contact process at rate $z$ and to the contact process at rate $\lambda$ with time multiplied by $1+\delta$, where $\lambda(1+\delta)<z$. In the notation of that proposition the second process has flip rates $C_1$ equal to $1+\delta$ at an infected vertex and $\lambda(1+\delta)$ times the number of infected neighbours at a healthy vertex, and the first has flip rates $C_2$ equal to $1$ and $z$ times that number. The last display of the proof of~\cite[Proposition~4.1]{BS06} gives the value $\varepsilon=\min\{\varepsilon_1/s,\varepsilon_2/\Lambda,\varepsilon_3/\Lambda\}$, where $\varepsilon_1,\varepsilon_2,\varepsilon_3$ are the constants of the three conditions of the proposition, $s$ is the supremum of $C_2$ over healthy vertices, and $\Lambda$ is the sum of $s$ and the supremum of $C_1$ over infected vertices. With $\delta=(z-\lambda)/(2\lambda)$ the conditions hold with $\varepsilon_1=(z-\lambda)/2$, $\varepsilon_2=\delta$ and $\varepsilon_3=1+\delta$, and $s=dz$, $\Lambda=dz+1+\delta$. So~\eqref{eq:bs} holds with
+\begin{equation}\label{eq:bseps}
+ \varepsilon=\varepsilon(\lambda,z)=\min\Bigl\{\frac{z-\lambda}{2dz},\ \frac{z-\lambda}{2\lambda(dz+1)+z-\lambda}\Bigr\}.
+\end{equation}
+In particular $\gamma_+$ is strictly increasing on $(\lambda_1,\infty)$, where it is positive.
+
+\subsection{Continuity of the infected rate}
+\begin{proposition}\label{prop:gpcont}
+The function $\gamma_+$ is continuous on $(\lambda_1,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Each $u_n$ is continuous on $(\lambda_1,\infty)$ by Proposition~\ref{prop:analytic}, and $\gamma_+=\sup_nu_n^{1/n}$ is nondecreasing. A nondecreasing supremum of continuous functions is left-continuous.
+
+Let $a>\lambda_1$. By Proposition~\ref{prop:analytic} there are $R\in(0,a-\lambda_1)$ and $C\ge1$ such that for every finite set $A$ the function $z\mapsto q_z(A)$ is holomorphic in a neighbourhood of the closed disc $\{|z-a|\le R\}$ and bounded by $C$ there. By inclusion and exclusion $u_n(z)=\sum_{A\subset P_n}(-1)^{|A|}q_z(A)$ is holomorphic there, with $|u_n(z)|\le2^nC$. For real $\lambda\in[a-R,a]$ we have $0\le u_n(\lambda)\le\gamma_+(a)^n$. Let $c_1=\log\gamma_+(a)$ and $c_2=\log(2C)$; then $c_1\le0\le c_2$.
+
+Let $H=\{w\in\mathbb C:|w|<1,\ \mathrm{Re}\,w>0\}$ and $F(w)=\frac1n\log|u_n(a+Rw^2)|$ for $w\in\overline H$. The function $F$ is upper semicontinuous on $\overline H$ and subharmonic in $H$. It satisfies $F\le c_2$ on $\overline H$, and $F\le c_1$ on the segment $\{iy:|y|\le1\}$, because $a+R(iy)^2\in[a-R,a]$. For $0<\delta<\pi/2$ let $W_\delta$ be the Poisson integral in the unit disc of the function that is $1$ on the arc $\{e^{i\vartheta}:|\vartheta|<\pi/2+\delta\}$ and $-1$ on the rest of the circle. It is harmonic in the disc and continuous on $\overline H$, with value $1$ on the closed arc $\{e^{i\vartheta}:|\vartheta|\le\pi/2\}$. The function $W_0$, defined in the same way, vanishes on the imaginary axis by symmetry, and $W_\delta\ge W_0$. So $W_\delta\ge0$ on the segment. By the maximum principle for the subharmonic function $F-c_1-(c_2-c_1)W_\delta$ on $H$,
+\[
+ F(w)\le c_1+(c_2-c_1)W_\delta(w)\qquad(w\in H).
+\]
+As $\delta\to0$, $W_\delta(t)\to W_0(t)$ for $0<t<1$, and the Poisson integral gives
+\[
+ W_0(t)=\frac1{2\pi}\int_{-\pi/2}^{\pi/2}\frac{2(1-t^2)}{1-2t\cos\vartheta+t^2}\,d\vartheta-1=\frac4\pi\arctan\frac{1+t}{1-t}-1=\frac4\pi\arctan t .
+\]
+Taking $w=t=\sqrt{h/R}$ for $0<h<R$ and letting $n\to\infty$,
+\[
+ \log\gamma_+(a+h)\le\log\gamma_+(a)+\bigl(\log(2C)-\log\gamma_+(a)\bigr)\,\frac4\pi\arctan\sqrt{h/R} .
+\]
+The right side tends to $\log\gamma_+(a)$ as $h\to0$, and $\gamma_+(a+h)\ge\gamma_+(a)$. So $\gamma_+$ is right-continuous at $a$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:geodesic}}
+Part (i) is~\eqref{eq:supermult}, \eqref{eq:gammalip}, \eqref{eq:bs} with~\eqref{eq:bseps}, and Proposition~\ref{prop:gpcont}. The bounds of part (iv) are Lemma~\ref{lem:firstmoment}.
+
+\emph{Part (ii).} If $(d-1)\gamma>1$ then $\theta^{\mathrm{hea}}>0$ by Proposition~\ref{prop:hblocks}, and if $(d-1)\gamma\le1$ then $\theta^{\mathrm{hea}}=0$ by Proposition~\ref{prop:hupper} below. The healthy sets at different rates are coupled monotonically, so $\theta^{\mathrm{hea}}>0$ on $(0,\lc)$ and $\theta^{\mathrm{hea}}=0$ on $(\lc,\infty)$. Hence $(d-1)\gamma>1$ on $(0,\lc)$ and $(d-1)\gamma\le1$ on $(\lc,\infty)$. Since $\lc>\lambda_1$ by~\cite[Theorem~2.4]{FJ26}, the function $\gamma$ is continuous at $\lc$ by~\eqref{eq:gammalip}, and $(d-1)\gamma(\lc)=1$.
+
+\emph{Part (iii).} By Proposition~\ref{prop:iblocks}, $(d-1)\gamma_+\le1$ on $(0,\lp)$, and by Lemma~\ref{lem:firstmoment}, $(d-1)\gamma_+\ge1$ on $(\lp,\infty)$. Since $\lp>\lambda_1$ by~\cite[Theorem~2.1]{FJ26}, Proposition~\ref{prop:gpcont} gives $(d-1)\gamma_+(\lp)=1$. As $\gamma_+$ is strictly increasing on $(\lambda_1,\infty)$ and vanishes on $(0,\lambda_1]$, we have $(d-1)\gamma_+<1$ on $(0,\lp)$ and $(d-1)\gamma_+>1$ on $(\lp,\infty)$. Finally $\theta^{\mathrm{inf}}(\lp)=0$ by~\cite[Theorem~1.1]{Shm26}. So $\theta^{\mathrm{inf}}(\lambda)>0$ if and only if $(d-1)\gamma_+(\lambda)>1$. \qed
+
+\section{The healthy side in every degree}\label{sec:healthy-all}
+
+\subsection{Conditional ratios}
+Let $x_0,x_1,x_2,\dots$ be the vertices of a geodesic ray. \phantomsection\label{def:9}For $k\ge1$ and $j\ge0$ let $\mathcal R_j(k)$ be the event that there are healthy vertices $z_1,\dots,z_j$ such that $x_0,\dots,x_k,z_1,\dots,z_j$ is a geodesic path, and put
+\begin{gather*}
+ p_k=\frac{q_{k+1}}{q_k}=\Pb\bigl(x_{k+1}\notin X_\lambda\bigm|x_1,\dots,x_k\notin X_\lambda\bigr),\\
+ \pi_j(k)=\Pb\bigl(\mathcal R_j(k)\bigm|x_1,\dots,x_k\notin X_\lambda\bigr),\qquad v_j=\sup_{k\ge1}\pi_j(k).
+\end{gather*}
+The vertex $x_0$ only marks the direction in which the paths may not go. By invariance these numbers do not depend on the ray, $\pi_0(k)=1$, and $v_j$ is nonincreasing in $j$.
+
+\begin{lemma}\label{lem:ratios}
+The sequence $(p_k)_{k\ge1}$ is nondecreasing and converges to $\gamma$. In particular $p_k\le\gamma$ for all $k$.
+\end{lemma}
+
+\begin{proof}
+Let $k\ge2$ and $W=\{x_2,\dots,x_k\}$. The events $\{x_1\notin X_\lambda\}$ and $\{x_{k+1}\notin X_\lambda\}$ are decreasing in the states of the vertices outside $W$. By the conditional association of~\cite[Section~3]{BHK06} recalled in Section~\ref{sec:prelim}, they are positively correlated given that all vertices of $W$ are healthy. Hence
+\[
+ p_k=\Pb\bigl(x_{k+1}\notin X_\lambda\bigm|x_1\notin X_\lambda,\ W\cap X_\lambda=\emptyset\bigr)\ge\Pb\bigl(x_{k+1}\notin X_\lambda\bigm|W\cap X_\lambda=\emptyset\bigr)=p_{k-1}.
+\]
+Since $q_n=q_1p_1\cdots p_{n-1}$ and $q_n^{1/n}\to\gamma$, the limit of $p_k$ is $\gamma$.
+\end{proof}
+
+\begin{lemma}\label{lem:branching}
+For $j\ge1$,
+\[
+ v_j\le1-(1-\gamma v_{j-1})^{b}\le b\gamma v_{j-1}-(b-1)\gamma^2v_{j-1}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $k\ge1$ and let $W=\{x_1,\dots,x_k\}$. Let $y_1,\dots,y_b$ be the neighbours of $x_k$ other than $x_{k-1}$, and let $\mathcal A_i$ be the event that $y_i$ is healthy and that there are healthy vertices $z_2,\dots,z_j$ with $x_0,\dots,x_k,y_i,z_2,\dots,z_j$ a geodesic path. Then $\mathcal R_j(k)=\bigcup_i\mathcal A_i$. By invariance,
+\[
+ \Pb\bigl(\mathcal A_i\bigm|W\cap X_\lambda=\emptyset\bigr)=p_k\,\pi_{j-1}(k+1)\le\gamma v_{j-1},
+\]
+where we used Lemma~\ref{lem:ratios}. The complements of the events $\mathcal A_i$ are increasing in the states of finitely many vertices outside $W$, so by the conditional association they are positively correlated given $W\cap X_\lambda=\emptyset$. Therefore
+\[
+ 1-\pi_j(k)=\Pb\Bigl(\bigcap_i\mathcal A_i^c\Bigm|W\cap X_\lambda=\emptyset\Bigr)\ge(1-\gamma v_{j-1})^b,
+\]
+which is the first inequality. For the second, let $f(z)=bz-(b-1)z^2-1+(1-z)^b$ on $[0,1]$. Then $f(0)=f(1)=0$, $f'(0)=0$, and $f''(z)=(b-1)(b(1-z)^{b-2}-2)$ is nonincreasing with $f''(0)\ge0$. So $f'$ increases from $0$ and then decreases, $f$ increases and then decreases, and $f\ge0$ on $[0,1]$.
+\end{proof}
+
+\begin{proposition}\label{prop:hupper}
+Let $d\ge3$ and $\lambda>0$, and let $\varrho_n$ be the probability that $o$ is joined to a vertex at distance $n$ by a path of healthy vertices.
+\begin{enumerate}
+\item[(a)] If $(d-1)\gamma\le1$, then $\varrho_n\le d\gamma\,(1+(b-1)\gamma^2(n-1))^{-1}$ for all $n\ge1$, and $\theta^{\mathrm{hea}}(\lambda)=0$.
+\item[(b)] If $(d-1)\gamma>1$, then
+\[
+ \theta^{\mathrm{hea}}(\lambda)\le\frac{d(d-1)}{d-2}\,\bigl((d-1)\gamma-1\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $o$ is joined to distance $n$ by healthy vertices, then $o$ is healthy and for some neighbour $y$ of $o$ the vertex $y$ is healthy and is the first vertex of a geodesic path of $n$ healthy vertices that leads away from $o$. Given that $o$ is healthy this has conditional probability $p_1\pi_{n-1}(2)\le\gamma v_{n-1}$ for each $y$, so
+\begin{equation}\label{eq:radv}
+ \varrho_n\le d\,\gamma\,v_{n-1}.
+\end{equation}
+(a) If $b\gamma\le1$, Lemma~\ref{lem:branching} gives $v_j\le v_{j-1}(1-(b-1)\gamma^2v_{j-1})$, and $(b-1)\gamma^2<1$. If $v_j>0$ then
+\[
+ \frac1{v_j}\ge\frac1{v_{j-1}}\bigl(1+(b-1)\gamma^2v_{j-1}\bigr)=\frac1{v_{j-1}}+(b-1)\gamma^2 ,
+\]
+so $v_j\le(1+(b-1)\gamma^2j)^{-1}$ for all $j$, and~\eqref{eq:radv} gives the bound on $\varrho_n$. Since $\theta^{\mathrm{hea}}\le\varrho_n$ for every $n$, it vanishes.
+
+(b) Let $v_*=\lim_jv_j$. By Lemma~\ref{lem:branching}, $v_*\le b\gamma v_*-(b-1)\gamma^2v_*^2$, so $v_*=0$ or $(b-1)\gamma^2v_*\le b\gamma-1$. With~\eqref{eq:radv} and $\gamma\ge1/b$,
+\[
+ \theta^{\mathrm{hea}}\le d\gamma v_*\le\frac{d\,(b\gamma-1)}{(b-1)\gamma}\le\frac{db}{b-1}\,(b\gamma-1).\qedhere
+\]
+\end{proof}
+
+\subsection{Two adjacent vertices}
+\begin{lemma}\label{lem:pair}
+Let $d\ge3$ and $\lambda>\lambda_1$. Then
+\[
+ u_2=\rho\Bigl(1-\frac1{d\lambda}\Bigr),\qquad\rho\le1-\frac1{d\lambda},\qquad\frac{q_2}{q_1}\ge\frac1{d\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:stat} with $J=\{o\}$ gives $\rho=\lambda d\,\Pb(o\notin X_\lambda,\ w\in X_\lambda)=\lambda d(\rho-u_2)$ for a neighbour $w$ of $o$. This is the first identity. Then $q_2=1-2\rho+u_2=1-\rho-\rho/(d\lambda)$. By~\eqref{eq:assoc}, $q_2\ge(1-\rho)^2$, that is, $\rho(1-\rho)\ge\rho/(d\lambda)$; as $\rho>0$ this is the second claim. Finally
+\[
+ \frac{q_2}{q_1}=1-\frac{\rho}{d\lambda(1-\rho)}\ge1-\rho\ge\frac1{d\lambda},
+\]
+where the first inequality uses $d\lambda(1-\rho)\ge1$.
+\end{proof}
+
+\subsection{A comparison of rates}
+\begin{lemma}\label{lem:rate}
+Let $d\ge3$ and $0<\lambda<z$ with $(d-2)^2\lambda z\ge1$. Then for every finite set $A$,
+\[
+ q_z(A)\le\Bigl(\frac{1+(d-2)\lambda}{1+(d-2)z}\Bigr)^{|A|}q_\lambda(A),\qquad\text{and so}\qquad\gamma(z)\le\frac{1+(d-2)\lambda}{1+(d-2)z}\,\gamma(\lambda).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $c=d-2$, $D=(1+c\lambda)/(1+cz)$, $q=q_\lambda$ and $h(S)=D^{|S|}q(S)$. Let $S$ be finite and nonempty, $n=|S|$, and let $\Sigma'$ be the sum of $q(S\cup\{y\})$ over the $B(S)$ ordered pairs $(x,y)$ of adjacent vertices with $x\in S$, $y\notin S$. Conditioning on the first jump of the process at rate $\lambda$ gives
+\[
+ \sum_{x\in S}q(S\setminus\{x\})+\lambda\Sigma'=(n+\lambda B(S))\,q(S).
+\]
+Let $\mathcal L_z$ be the generator of the contact process at rate $z$. Using the last identity to eliminate the sum over $x$,
+\begin{align*}
+ D^{-n}\mathcal L_zh(S)&=D^{-1}\sum_{x\in S}q(S\setminus\{x\})+zD\,\Sigma'-(n+zB(S))\,q(S)\\
+ &=\Bigl(zD-\frac{\lambda}{D}\Bigr)\Sigma'+\Bigl(\frac{n+\lambda B(S)}{D}-n-zB(S)\Bigr)q(S).
+\end{align*}
+The inequality $zD\le\lambda/D$ is equivalent to $(1+c\lambda)\sqrt z\le(1+cz)\sqrt\lambda$, that is, to $c^2\lambda z\ge1$; so the first term is at most $0$. The second bracket equals $D^{-1}(n(1-D)-B(S)(zD-\lambda))$, and $1-D=c(z-\lambda)/(1+cz)$, $zD-\lambda=(z-\lambda)/(1+cz)$. By~\eqref{eq:forest}, $B(S)\ge cn$, so the second term is at most $0$ as well. Hence $\mathcal L_zh\le0$ on nonempty sets, and $h(\emptyset)=1$. The function $h$ is bounded, and the process at rate $z$ stopped when it first has more than $M$ infected vertices has bounded jump rates. So $h$ of the stopped process is a supermartingale; letting $M\to\infty$ we get $\E_zh(\xi^A_t)\le h(A)$ for all $t$, and
+\[
+ \Pb_z(\xi^A_t=\emptyset)\le\E_zh(\xi^A_t)\le h(A).
+\]
+Letting $t\to\infty$ gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:healthy}\,(i)}
+\emph{The lower bound for $\lc$.} For $\lambda\le\lambda_1$ all vertices are healthy. Let $\lambda_1<\lambda<1-1/d$. By Lemmas~\ref{lem:ratios} and~\ref{lem:pair}, $\gamma\ge p_1\ge1/(d\lambda)$, so $(d-1)\gamma>1$, and $\theta^{\mathrm{hea}}(\lambda)>0$ by Proposition~\ref{prop:hblocks}. Hence $\lc\ge1-1/d$.
+
+\emph{The bound on $\theta^{\mathrm{hea}}$.} Let $K=[\lc-\eta,\lc]$ with $\eta>0$ so small that $\lc-\eta>\lambda_1$. For $\lambda\in K$, by Theorem~\ref{thm:geodesic}\,(ii) and~\eqref{eq:gammalip},
+\[
+ (d-1)\gamma(\lambda)-1=\frac{\gamma(\lambda)}{\gamma(\lc)}-1\le e^{C_K(\lc-\lambda)}-1\le C(\lc-\lambda),
+\]
+and Proposition~\ref{prop:hupper}\,(b) gives $\theta^{\mathrm{hea}}(\lambda)\le C'(\lc-\lambda)$. For $\lambda<\lc-\eta$ we use $\theta^{\mathrm{hea}}\le1\le(\lc-\lambda)/\eta$.
+
+\emph{The radius and the volume at $\lc$.} At $\lambda=\lc$ we have $\gamma=1/b$, and Proposition~\ref{prop:hupper}\,(a) gives $\varrho_n\le d\,b/(b^2+(b-1)(n-1))\le C_d/n$. Let $\mathcal C$ be the healthy component of $o$, empty if $o$ is infected. The expected number of vertices of $\mathcal C$ at distance $j\ge1$ from $o$ is at most $d\,b^{j-1}q_{j+1}\le d\,b^{j-1}\gamma^{j+1}=d/b^2$. So for $N\ge1$ and $n=\lceil\sqrt N\rceil$, by Markov's inequality,
+\[
+ \Pb\bigl(|\mathcal C|\ge N\bigr)\le\varrho_n+\frac{1+(n-1)d/b^2}{N}\le\frac{C_d'}{\sqrt N}. \qed
+\]
+
+\section{The healthy threshold in large degree}\label{sec:healthy-threshold}
+
+\subsection{A change of rate}
+\phantomsection\label{def:10}For $\lambda>1/(d-2)$ put
+\begin{equation}\label{eq:tiltpar}
+ x=\frac1{\lambda(d-2)},\qquad\tilde\lambda=\lambda x^2,\qquad r=d\tilde\lambda=\frac{d}{\lambda(d-2)^2},\qquad s=2\lambda x(1-x)=\frac{2(1-x)}{d-2}.
+\end{equation}
+Recall that $k(S)$ is the number of components of $S$.
+
+\begin{lemma}\label{lem:tilt}
+Let $d\ge3$ and $\lambda>1/(d-2)$. For every finite set $A$,
+\[
+ q_\lambda(A)=x^{|A|}\,\E_{\tilde\lambda}\Bigl[\exp\Bigl(-s\int_0^\tau k(\xi^A_t)\,dt\Bigr)\Bigr],
+\]
+where $\tau\le\infty$ is the time at which $\xi^A$ dies out.
+\end{lemma}
+
+\begin{proof}
+Let $g(S)$ be the expectation on the right for the initial set $S$, and $f(S)=x^{|S|}g(S)$; then $0\le f\le1$ and $f(\emptyset)=1$. Let $S$ be nonempty, $n=|S|$, $B=B(S)$, $k=k(S)$, and let $\Sigma'$ be the sum of $g(S\cup\{y\})$ over the pairs $(x',y)$ counted by $B(S)$. Conditioning on the first jump of the process at rate $\tilde\lambda$ gives
+\[
+ \sum_{x'\in S}g(S\setminus\{x'\})+\tilde\lambda\,\Sigma'=(n+\tilde\lambda B+sk)\,g(S).
+\]
+For the generator $\mathcal L_\lambda$ at rate $\lambda$, using $\tilde\lambda/x=\lambda x$,
+\[
+ x^{-n}\mathcal L_\lambda f(S)=\frac1x\sum_{x'\in S}g(S\setminus\{x'\})+\lambda x\,\Sigma'-(n+\lambda B)g(S)=\Bigl(\frac{n+\tilde\lambda B+sk}{x}-n-\lambda B\Bigr)g(S).
+\]
+By~\eqref{eq:forest}, $B=(d-2)n+2k$, and the bracket equals
+\[
+ n(1-x)\Bigl(\frac1x-\lambda(d-2)\Bigr)+k\Bigl(\frac sx-2\lambda(1-x)\Bigr)=0
+\]
+by the choice of $x$ and $s$. So $\mathcal L_\lambda f=0$, and as in the proof of Lemma~\ref{lem:rate} the process $f(\xi^A_t)$ at rate $\lambda$ is a bounded martingale. It equals $1$ after the infection has died out. On the event that the infection survives, $|\xi^A_t|\to\infty$ along the integers, as in the proof of Proposition~\ref{prop:expmom}, and $f(\xi^A_t)\le x^{|\xi^A_t|}$ with $x<1$; so the limit of the martingale is $0$ there. Hence $f(A)=q_\lambda(A)$.
+\end{proof}
+
+\subsection{Potential families}\label{sec:families}
+\phantomsection\label{def:21}Let $r<1$. We construct the contact process at rate $\tilde\lambda$ from a finite set $A$ as follows. Every seed $v\in A$ has a \emph{family} of \emph{potential particles}. The first is the original particle at $v$. Every potential particle sits at a site, lives for an exponential time with mean $1$, and during its life gives birth at rate $\tilde\lambda$ onto each of the $d$ neighbouring sites, so at total rate $r$; the newborn is a potential particle at that site. The families of different seeds are independent. The original particles are \emph{actual}. A particle born from an actual parent onto a site that holds no actual particle is actual. A birth from an actual parent onto a site that holds an actual particle is decided by a rule, which may depend on the past: either the newborn is suppressed, or the occupant is. A suppressed particle is not actual from then on, and neither are the particles born from it later. Children of particles that are not actual are not actual. Whatever the rule, each site holds at most one actual particle, and by the lack of memory of the exponential law the set $\xi_t$ of sites that hold an actual particle is the contact process at rate $\tilde\lambda$ started from $A$.
+
+\begin{lemma}\label{lem:NW}
+Let $N$ be the number of births in a family and $W$ the sum of the lifetimes of its potential particles. Then
+\[
+ \Pb(N=m)=\mathrm{Cat}(m)\,\frac{r^m}{(1+r)^{2m+1}}\quad(m\ge0),\qquad\mathrm{Cat}(m)=\frac1{m+1}\binom{2m}{m},
+\]
+and given $N=m$ the variable $W$ has the Gamma law with shape $2m+1$ and rate $1+r$. The sites onto which the births go are chosen independently of $(N,W)$. In particular, for $0\le c\le1/2$ and $r\le1/32$,
+\begin{equation}\label{eq:Wtail}
+ \E\bigl[e^{cW};\ N\ge2\bigr]\le2^{10}r^2,\qquad\E\bigl[e^{cW};\ N=1\bigr]\le8r .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Explore the family one particle at a time: follow the life of the original particle to its death, then the life of the first particle born that has not been followed yet, and so on. Lay the lives end to end on a half-line. On the life of a particle the births form a Poisson process of rate $r$ that is stopped at the death, which comes at rate $1$. So the births and deaths on the half-line form a Poisson process of rate $1+r$ in which each point is independently a death with probability $1/(1+r)$ and a birth otherwise, and the exploration ends at the first point at which the number of deaths exceeds the number of births. If $N=m$ this is the point number $2m+1$, and $W$ is its position. There are $\mathrm{Cat}(m)$ sequences of $m$ births and $m+1$ deaths in which the deaths first exceed the births at the last term. This gives the law of $N$, and the positions of the points are independent of their types, which gives the law of $W$. For~\eqref{eq:Wtail} we use $\E[e^{cW}\mid N=m]=((1+r)/(1+r-c))^{2m+1}$, $1+r-c\ge1/2$ and $\mathrm{Cat}(m)\le4^m$: the first expectation is at most $\sum_{m\ge2}2(16r)^m\le2^{10}r^2$, and the second is at most $8r$.
+\end{proof}
+
+\subsection{The path with protected children}
+Let $A=P_n=\{x_1,\dots,x_n\}$, and let $x_0$ and $x_{n+1}$ be the two further vertices such that $x_0,\dots,x_{n+1}$ is a geodesic path. Let $T_i$ be the lifetime of the original particle at $x_i$. \phantomsection\label{def:22}If this particle gives birth at least once and its first birth, at time $\varsigma_i$, goes onto a neighbour $y_i$ of $x_i$ other than $x_{i-1}$ and $x_{i+1}$, we call the newborn the \emph{protected child} of $x_i$, write $E_i$ for its lifetime, and put
+\[
+ L_i=(\varsigma_i+E_i-T_i)_+,
+\]
+the time by which the protected child outlives its parent. If $x_i$ has no protected child, $L_i=0$. The pairs $(T_i,L_i)$ are independent with a common law. Given the first birth time $\varsigma_i<T_i$, the remaining life $T_i-\varsigma_i$ of the parent and the life $E_i$ of the child are independent exponential variables with mean $1$, so
+\begin{equation}\label{eq:EL}
+ \E L=\Bigl(1-\frac2d\Bigr)\frac{r}{1+r}\cdot\frac12,\qquad\E[L\mid T]\le rT,\qquad\E[L^2\mid T]\le2rT,\qquad L\le E .
+\end{equation}
+We use the following rule: when a protected child is born onto a site that holds an actual particle, the occupant is suppressed; in all other cases the newborn is suppressed. Whether a newborn is a protected child is known at its birth, so this is a rule in the sense of Section~\ref{sec:families}. A site $y_i$ is adjacent to no vertex of the path other than $x_i$, so no protected child is born onto the site of an original particle or of another protected child. Hence all original particles and all protected children are actual during their whole lives. Let
+\begin{equation}\label{eq:Kstar}
+ K=\int_0^\tau k(\xi_t)\,dt,\qquad K_*=T_1+\sum_{i=2}^n(T_i-T_{i-1})_++\sum_{i=1}^nL_i .
+\end{equation}
+Call a family \emph{bad} if it contains a potential particle that is neither original nor a protected child. A family is bad if and only if it has at least two births, or its first birth goes onto $x_{i-1}$ or $x_{i+1}$.
+
+\begin{lemma}\label{lem:protected}
+With $W_i$ the sum of the lifetimes of the potential particles of the family of $x_i$,
+\[
+ |K-K_*|\le3\sum_{i:\ \text{the family of }x_i\text{ is bad}}W_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\xi^*_t$ be the set of sites that hold at time $t$ an original particle or a protected child; then $\xi^*_t\subset\xi_t$. The sites $y_i$ are distinct, pairwise nonadjacent, and $y_i$ is adjacent to $x_i$ only among the vertices of the path. So the components of $\xi^*_t$ are the components of the set of path vertices whose original particle is alive, together with one component for each protected child that is alive while its parent is dead. Integrating over $t$ gives $\int_0^\infty k(\xi^*_t)\,dt=K_*$.
+
+Let $F_t=\xi_t\setminus\xi^*_t$. Its sites hold actual particles that are neither original nor protected children, so $|F_t|$ is at most the number of potential particles of bad families that are alive at time $t$, and $\int_0^\infty|F_t|\,dt$ is at most the sum in the statement. A finite set $S$ of vertices of the tree has $k(S)=|S|-e(S)$, where $e(S)$ is the number of edges with both ends in $S$. Hence
+\[
+ k(\xi_t)-k(\xi^*_t)=|F_t|-e(F_t)-e(F_t,\xi^*_t),
+\]
+where the last term counts the edges between the two sets. We have $e(F_t)\le|F_t|$. A vertex $x_i$ of the path has at most three neighbours in $\xi^*_t$, namely $x_{i-1}$, $x_{i+1}$ and $y_i$, and a vertex outside the path has at most one. So $e(F_t,\xi^*_t)\le3|F_t|$ and $|k(\xi_t)-k(\xi^*_t)|\le3|F_t|$.
+\end{proof}
+
+\subsection{The Laplace transform of \texorpdfstring{$K_*$}{K*}}
+We use the following elementary bound several times.
+
+\begin{lemma}\label{lem:cumulant}
+Let $Z\ge0$ be a random variable with $\E Z^3<\infty$ and let $s\ge0$. Then
+\[
+ 0\le\log\E e^{-sZ}+s\,\E Z\le s\,\E Z,\qquad\Bigl|\log\E e^{-sZ}+s\,\E Z-\frac{s^2}2\mathrm{Var}(Z)\Bigr|\le\frac43\,s^3\,\E Z^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first two inequalities are Jensen's inequality and $e^{-sZ}\le1$. Let $\kappa(u)=\log\E e^{-uZ}$ and let $\E_u$ be the expectation for the law with density proportional to $e^{-uZ}$. Then $\kappa'(0)=-\E Z$, $\kappa''(0)=\mathrm{Var}(Z)$ and $\kappa'''(u)=-\E_u(Z-\E_uZ)^3$. A nondecreasing function of $Z$ and the nonincreasing function $e^{-uZ}$ are negatively correlated, so $\E_uZ^3\le\E Z^3$, and $|\kappa'''(u)|\le4(\E_uZ^3+(\E_uZ)^3)\le8\,\E Z^3$. Taylor's formula gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:pressure}
+There is an absolute constant $C$ such that for $0<s\le1/8$, $0<r\le1$ and all $n\ge1$,
+\[
+ \Bigl|\log\E e^{-sK_*}-n\Bigl(-\frac s2-s\,\E L+\frac{5s^2}{24}\Bigr)\Bigr|\le C\,n\,(s^3+s^2r)+C .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $K_*^{(n)}$ for the variable $K_*$ of the path with $n$ vertices. Since $0\le K_*^{(n+1)}-K_*^{(n)}\le T_{n+1}+L_{n+1}$ and the last two variables are independent of $K_*^{(n)}$, the number $\log\E e^{-sK_*^{(n)}}$ changes by at most $2s$ when $n$ increases by $1$. So we may assume that $n=2N+1$ is odd. In the proof $C$ denotes an absolute constant, which may change from line to line.
+
+\emph{Integrating out the even sites.} For an even $i$ the variables $T_i$ and $L_i$ enter $K_*$ through
+\[
+ Y_i=(T_i-T_{i-1})_++(T_{i+1}-T_i)_++L_i .
+\]
+For $a,c\ge0$ let $Y(a,c)=(T-a)_++(c-T)_++L$, where $(T,L)$ has the common law of the pairs, and
+\begin{align*}
+ m(a,c)&=\E\bigl[(T-a)_++(c-T)_+\bigr]=e^{-a}+c-1+e^{-c},\\
+ A(a,c)&=\log\E e^{-sY(a,c)}+s\,m(a,c)+s\,\E L .
+\end{align*}
+Given the variables with odd index, the $Y_i$ with even $i$ are independent, and $Y_i$ has the law of $Y(T_{i-1},T_{i+1})$. Hence
+\begin{equation}\label{eq:decim}
+ \E e^{-sK_*}=e^{-sN\E L}\ \E\Bigl[\exp\Bigl(-sT_1-s\sum_{i\text{ even}}m(T_{i-1},T_{i+1})-s\sum_{j\text{ odd}}L_j+\sum_{i\text{ even}}A(T_{i-1},T_{i+1})\Bigr)\Bigr].
+\end{equation}
+Let $g(t)=t-1+2e^{-t}$. Each odd $j$ with $3\le j\le2N-1$ occurs once as $i+1$ and once as $i-1$, so
+\[
+ T_1+\sum_{i\text{ even}}m(T_{i-1},T_{i+1})=\sum_{j\text{ odd}}g(T_j)+(1-e^{-T_1})-e^{-T_{2N+1}},
+\]
+and the last two terms have absolute value at most $1$. Let $Z_j=g(T_j)+L_j$; it is nonnegative, since $g\ge\log2$. Let $\zeta=\E e^{-sZ}$ and let $\mathbf Q$ be the law under which the pairs $(T_j,L_j)$ with odd $j$ are independent with density $e^{-sZ_j}/\zeta$ with respect to their original law. Then~\eqref{eq:decim} becomes
+\begin{equation}\label{eq:decim2}
+ \Bigl|\log\E e^{-sK_*}+sN\,\E L-(N+1)\log\zeta-\log\E_{\mathbf Q}\exp\Bigl(\sum_{i\text{ even}}A(T_{i-1},T_{i+1})\Bigr)\Bigr|\le s .
+\end{equation}
+
+\emph{The one-site factor.} We have $\E g(T)=1$ and
+\[
+ \mathrm{Var}\,g(T)=\mathrm{Var}(T)+4\,\mathrm{Var}(e^{-T})+4\,\mathrm{Cov}(T,e^{-T})=1+\frac13-1=\frac13 .
+\]
+By~\eqref{eq:EL}, $|\mathrm{Cov}(g(T),L)|\le\E[(T+2)L]\le4r$ and $\mathrm{Var}(L)\le2r$, and $\E Z^3\le\E(T+1+E)^3\le C$. Lemma~\ref{lem:cumulant} gives
+\begin{equation}\label{eq:zeta}
+ \Bigl|\log\zeta+s(1+\E L)-\frac{s^2}{6}\Bigr|\le C(s^3+s^2r).
+\end{equation}
+
+\emph{The function $A$.} By Lemma~\ref{lem:cumulant} applied to $Y(a,c)$, whose mean is $m(a,c)+\E L\le2+c$,
+\begin{equation}\label{eq:Abounds}
+ 0\le A(a,c)\le s(2+c),\qquad\Bigl|A(a,c)-\frac{s^2}2\mathrm{Var}\,Y(a,c)\Bigr|\le\frac43s^3\,\E(T+c+E)^3\le Cs^3(1+c)^3 .
+\end{equation}
+Let $v(a,c)=\mathrm{Var}((T-a)_++(c-T)_+)$. As before, \eqref{eq:EL} gives $|\mathrm{Var}\,Y(a,c)-v(a,c)|\le Cr(1+c)$, and $v(a,c)\le\E(T+c)^2\le C(1+c)^2$. For independent $T_1,T_2,T_3$ with the exponential law of mean $1$, the variable $(T_2-T_1)_++(T_3-T_2)_+$ has variance $\frac34+\frac34-\frac26=\frac76$, and its conditional mean $m(T_1,T_3)$ has variance $\frac1{12}+\frac7{12}=\frac23$. So
+\begin{equation}\label{eq:Ev}
+ \E\,v(T_1,T_3)=\frac76-\frac23=\frac12 .
+\end{equation}
+Under $\mathbf Q$ the variables $T_j$ with odd $j$ are independent, and the density of one pair lies between $e^{-sZ}$ and $e^{s\E Z}\le e^{2s}$. For a nonnegative function $\phi$ of two of them, this gives $|\E_{\mathbf Q}\phi-\E\phi|\le Cs\,\E[\phi\,(1+Z_1+Z_3)]$ and $\E_{\mathbf Q}\phi\le e^{4s}\E\phi$. With~\eqref{eq:Abounds} and~\eqref{eq:Ev},
+\begin{equation}\label{eq:EQA}
+ \Bigl|\E_{\mathbf Q}A(T_1,T_3)-\frac{s^2}{4}\Bigr|\le C(s^3+s^2r).
+\end{equation}
+
+\emph{Lower bound.} By Jensen's inequality and~\eqref{eq:EQA},
+\[
+ \log\E_{\mathbf Q}\exp\Bigl(\sum_{i\text{ even}}A(T_{i-1},T_{i+1})\Bigr)\ge N\,\E_{\mathbf Q}A(T_1,T_3)\ge N\Bigl(\frac{s^2}4-C(s^3+s^2r)\Bigr).
+\]
+
+\emph{Upper bound.} The terms with $i\equiv0$ modulo $4$ are independent under $\mathbf Q$, and so are those with $i\equiv2$. By the Cauchy--Schwarz inequality the expectation is at most the square root of the product of the two expectations of $\exp(2\sum A)$ over these classes, so its logarithm is at most $\frac N2\log\E_{\mathbf Q}e^{2A(T_1,T_3)}$. From $e^{u}\le1+u+u(e^{u}-1)$ for $u\ge0$ and~\eqref{eq:Abounds},
+\[
+ \E_{\mathbf Q}e^{2A}\le1+2\,\E_{\mathbf Q}A+2\,\E_{\mathbf Q}\bigl[A\,(e^{2s(2+c)}-1)\bigr]\le1+2\,\E_{\mathbf Q}A+Cs^3 ,
+\]
+because $A\le Cs^2(1+c)^3$, $e^{2s(2+c)}-1\le2s(2+c)e^{2s(2+c)}$, and $c=T_3$ has an exponential moment of order $1/4$. Hence the logarithm in question is at most $N(s^2/4+C(s^3+s^2r))$.
+
+\emph{Conclusion.} Inserting the two bounds and~\eqref{eq:zeta} in~\eqref{eq:decim2},
+\[
+ \log\E e^{-sK_*}=-sN\,\E L-(N+1)s(1+\E L)+(N+1)\frac{s^2}6+N\frac{s^2}4+O\bigl(N(s^3+s^2r)+1\bigr),
+\]
+and with $N=(n-1)/2$ the main terms are $n(-s/2-s\E L+5s^2/24)$ up to a bounded error.
+\end{proof}
+
+\subsection{The rate \texorpdfstring{$\gamma$}{gamma} near \texorpdfstring{$\lambda=1$}{lambda = 1}}
+\begin{proposition}\label{prop:gammaexp}
+There are absolute constants $C$ and $d_1$ such that for $d\ge d_1$ and $1/2\le\lambda\le2$,
+\[
+ \Bigl|\log\gamma(\lambda)-\log x+\frac s2+s\,\E L-\frac{5s^2}{24}\Bigr|\le\frac{C}{d^3},
+\]
+with $x,r,s$ as in~\eqref{eq:tiltpar} and $\E L$ as in~\eqref{eq:EL}.
+\end{proposition}
+
+\begin{proof}
+For these $\lambda$ and $d\ge d_1$ we have $0<x<1$, $s\le4/d$, $r\le4/d$, and $s\le1/200$, $r\le1/32$. By Lemma~\ref{lem:tilt}, $\log q_n=n\log x+\log\E e^{-sK}$, where the expectation is for the process at rate $\tilde\lambda$ constructed in the previous subsection. Let $\Xi=\sum_iW_i$ over the bad families and $p=1+12s$. By Lemma~\ref{lem:protected} and H\"older's inequality with exponents $p$ and $p/(p-1)$,
+\[
+ \E e^{-sK}\le\E\bigl[e^{-sK_*}e^{3s\Xi}\bigr]\le\bigl(\E e^{-psK_*}\bigr)^{1/p}\bigl(\E e^{(p/4)\Xi}\bigr)^{12s/p}.
+\]
+In the other direction, H\"older's inequality applied to $e^{-sK_*/p}=(e^{-sK_*}e^{-3s\Xi})^{1/p}\,e^{3s\Xi/p}$ gives
+\[
+ \E e^{-sK}\ge\E\bigl[e^{-sK_*}e^{-3s\Xi}\bigr]\ge\bigl(\E e^{-(s/p)K_*}\bigr)^{p}\bigl(\E e^{\Xi/4}\bigr)^{-12s}.
+\]
+The families are independent, $p/4\le1/2$, and a family is bad when $N\ge2$ or when $N=1$ and the birth goes onto one of two given sites out of $d$. By~\eqref{eq:Wtail},
+\[
+ \log\E e^{(p/4)\Xi}\le n\log\Bigl(1+2^{10}r^2+\frac{16r}{d}\Bigr)\le\frac{Cn}{d^2}.
+\]
+By Lemma~\ref{lem:pressure}, applied with $ps$ and with $s/p$ in place of $s$,
+\[
+ \frac1p\log\E e^{-psK_*}\le n\Bigl(-\frac s2-s\,\E L+\frac{5ps^2}{24}\Bigr)+C\,n\,(s^3+s^2r)+C,
+\]
+and $p\log\E e^{-(s/p)K_*}$ is bounded below by the same expression with $5s^2/(24p)$ and with the opposite sign of the error terms. Since $p-1=12s$, all errors are at most $Cn/d^3+C$. Dividing by $n$ and letting $n\to\infty$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:healthy}\,(ii)]
+Let $t=1/d$ and $\lambda=1+\beta t^2$ with $|\beta|\le1$. The terms $O(t^3)$ below are uniform in $\beta$. From~\eqref{eq:tiltpar},
+\[
+ (d-1)x=\frac{1-t}{(1-2t)(1+\beta t^2)},\qquad\log\bigl((d-1)x\bigr)=t+\Bigl(\frac32-\beta\Bigr)t^2+O(t^3),
+\]
+and $\lambda x=t/(1-2t)$, $1-x=1-t+O(t^2)$, so that
+\[
+ s=2t+2t^2+O(t^3),\qquad r=t+O(t^2),\qquad s\,\E L=t^2+O(t^3),\qquad\frac{5s^2}{24}=\frac56t^2+O(t^3).
+\]
+By Proposition~\ref{prop:gammaexp},
+\[
+ \log\bigl((d-1)\gamma(\lambda)\bigr)=t+\Bigl(\frac32-\beta\Bigr)t^2-t-t^2-t^2+\frac56t^2+O(t^3)=\Bigl(\frac13-\beta\Bigr)t^2+O(t^3).
+\]
+So there are $C_0$ and $d_1'$ such that for $d\ge d_1'$ we have $(d-1)\gamma>1$ at $\beta=\frac13-C_0t$ and $(d-1)\gamma<1$ at $\beta=\frac13+C_0t$. By Theorem~\ref{thm:geodesic}\,(ii) the first rate is at most $\lc$ and the second is at least $\lc$. Hence $|\lc-1-1/(3d^2)|\le C_0/d^3$ for $d\ge d_1'$. For the finitely many smaller degrees the claim holds with a larger constant.
+\end{proof}
+
+\section{The healthy transition in degree at least \texorpdfstring{$100$}{100}}\label{sec:healthy-cut}
+
+In this section $d\ge100$ and $\lambda\ge1-2/d$. We use the notation $x$, $\tilde\lambda$, $r$, $s$ of Lemma~\ref{lem:tilt} and the families of Section~\ref{sec:families}. Since $r=d/(\lambda(d-2)^2)$ and $s=2(1-x)/(d-2)$,
+\begin{equation}\label{eq:rs}
+ r\le\frac{d^2}{(d-2)^3}\le r_*:=\frac{10^4}{98^3}<0.010626,\qquad s\le\frac{2}{d-2}\le s_*:=\frac1{49},\qquad 0<x<1 .
+\end{equation}
+The aim is the following bound, in which the two factors on the right are void probabilities of the two parts of $A$ in the whole tree.
+
+\begin{proposition}\label{prop:hcut}
+Let $d\ge100$ and $\lambda\ge1-2/d$. Let $A$ be a finite set of vertices contained in the union of at most three geodesic rays that start at a common vertex and pairwise meet only there. Let $e$ be an edge of $\T$, and let $A_1$ and $A_2$ be the parts of $A$ in the two components of $\T$ with $e$ removed. Then
+\[
+ q(A)\le e^{13/10}\,q(A_1)\,q(A_2).
+\]
+\end{proposition}
+
+\subsection{Marks, active seeds and polymers}
+\phantomsection\label{def:11}Fix an end of $\T$. Every vertex $y$ has exactly one neighbour in the direction of this end, its parent $\mathsf p(y)$. A finite set $S$ of vertices has a finite number of components, each component has exactly one vertex whose parent is not in $S$, and so
+\begin{equation}\label{eq:kparent}
+ k(S)=\#\{y\in S:\ \mathsf p(y)\notin S\}.
+\end{equation}
+Start the contact process with rate $\tilde\lambda$ from $A$ and construct it from independent potential families as in Section~\ref{sec:families}, one family for each seed $v\in A$; here a birth onto an occupied site is suppressed and the occupant stays. In addition, every potential particle carries during its lifetime a Poisson process of marks with rate $s$, and these processes are independent of each other and of the families. A mark at time $t$ on a particle at site $y$ is \emph{effective} if the particle is actual at time $t$ and $\mathsf p(y)\notin\xi_t$. Given the process $(\xi_t)$, the marks carried by the actual particles are Poisson with rate $s$, and by~\eqref{eq:kparent} the number of effective marks is Poisson with mean $s\int_0^\tau k(\xi_t)\,dt$. Writing $\mathcal N$ for the event that no mark is effective, Lemma~\ref{lem:tilt} gives
+\begin{equation}\label{eq:qN}
+ q(A)=x^{|A|}\,\Pb(\mathcal N).
+\end{equation}
+
+A seed is \emph{inactive} if its family has no birth and its original particle carries no mark; otherwise it is \emph{active}. The original particle lives an exponential time with mean $1$, and births and marks arrive at total rate $r+s$, so a seed is inactive with probability
+\[
+ p_0=\frac1{1+r+s}.
+\]
+An active seed whose family has $N$ births in all gets the \emph{radius} $j=N+1$. All sites of the potential particles of this family are within distance $N$ of the seed, and their parents are within distance $N+1$. By Lemma~\ref{lem:NW}, the probability that a seed is active with radius $j$ is $1/(1+r)-p_0$ for $j=1$ and $\mathrm{Cat}(j-1)\,r^{j-1}(1+r)^{-(2j-1)}$ for $j\ge2$, where $\mathrm{Cat}(m)=\binom{2m}{m}/(m+1)$. Dividing by $p_0$ we define
+\begin{equation}\label{eq:wj}
+ w_1=\frac{s}{1+r}\le s,\qquad w_j=\mathrm{Cat}(j-1)\,r^{j-1}\,\frac{1+r+s}{(1+r)^{2j-1}}\le \mathrm{Cat}(j-1)\,r_*^{\,j-1}\quad(j\ge2).
+\end{equation}
+For the last inequality recall that $r\le d^2/(d-2)^3\le r_*$ by~\eqref{eq:rs}, and note that $s\le2r$ is equivalent to $\lambda(d-2)-1\le d$. If $\lambda\le(d+1)/(d-2)$, then $1+r+s\le1+3r\le(1+r)^3$, the fraction is at most $1$ for $j\ge2$, and $w_j\le\mathrm{Cat}(j-1)r^{j-1}$. If $\lambda>(d+1)/(d-2)$, then $r<d/((d+1)(d-2))$ and $1+r+s\le(1+r)(1+s)\le(1+r)\,d/(d-2)$, so that
+\[
+ w_j\le\mathrm{Cat}(j-1)\,r^{j-2}\cdot\frac{rd}{d-2}\le\mathrm{Cat}(j-1)\,r^{j-2}\,\frac{d^2}{(d+1)(d-2)^2}\le\mathrm{Cat}(j-1)\,r_*^{\,j-1}.
+\]
+
+\phantomsection\label{def:12}A \emph{polymer} is a pair $\pi=(v,j)$ with $v\in A$ and $j\ge1$. Its ball $B(\pi)$ is the set of vertices at distance at most $j$ from $v$, and its weight is $w(\pi)=w_j$. Two polymers $(v,j)$ and $(v',j')$ with $v\ne v'$ are \emph{linked} if their balls intersect, that is, if the distance from $v$ to $v'$ is at most $j+j'$. A \emph{group} is a finite nonempty set $g$ of polymers with distinct seeds that is connected for the relation of being linked. We write $U(g)$ for the union of the balls of its polymers and $w(g)=\prod_{\pi\in g}w(\pi)$. Two groups $g,g'$ are \emph{compatible} if $U(g)\cap U(g')=\emptyset$.
+
+\begin{lemma}\label{lem:polymer}
+For every group $g$ there is a number $\psi_A(g)\in[0,1]$, which depends on $A$ only through $A\cap U(g)$, such that
+\begin{equation}\label{eq:polymer}
+ Z_A:=\frac{\Pb(\mathcal N)}{p_0^{|A|}}=\sum_{\mathcal G}\ \prod_{g\in\mathcal G}\psi_A(g)\,w(g),
+\end{equation}
+where the sum is over all finite sets $\mathcal G$ of pairwise compatible groups, the empty set included.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal A$ be the set of active seeds and $(j_v)_{v\in\mathcal A}$ their radii. The families and marks of different seeds are independent, so
+\[
+ \Pb(\mathcal N)=\sum_{\mathcal A,(j_v)}p_0^{|A\setminus\mathcal A|}\prod_{v\in\mathcal A}p_0\,w_{j_v}\ \Pb\bigl(\mathcal N\mid \mathcal A,(j_v)\bigr),
+\]
+and it remains to factorise the conditional probability. Given $\mathcal A$ and the radii, let $\mathcal G$ be the set of components of $\{(v,j_v):v\in\mathcal A\}$ for the relation of being linked. These are pairwise compatible groups, and every finite set of pairwise compatible groups arises from exactly one choice of $\mathcal A$ and $(j_v)$.
+
+Fix $g\in\mathcal G$. An active seed $u\in U(g)$ lies in the ball of a polymer of $g$ and in its own ball, so its polymer is linked to a polymer of $g$ and belongs to $g$. Hence the seeds in $U(g)$ that are not seeds of $g$ are inactive, and this set is $(A\cap U(g))$ minus the seeds of $g$. An inactive seed has a single particle, which stays at its site, makes no birth and carries no mark. Consider the potential particles of the families of $g$. Their sites lie in $U(g)$ and so do the parents of their sites. Whether a birth of such a family is suppressed depends on whether its target, a site of $U(g)$, is occupied, and whether a mark on one of its particles is effective depends on whether the parent of its site, again in $U(g)$, is occupied. A site of $U(g)$ can only be occupied by a particle of a family of $g$ or by the particle of an inactive seed in $U(g)$, because the particles of an active seed outside $g$ stay in the ball of its polymer, which is disjoint from $U(g)$. Therefore the event $\mathcal N_g$ that no mark of a family of $g$ is effective is determined by the families and marks of the seeds of $g$ and the lifetimes of the inactive seeds in $U(g)$. For different groups of $\mathcal G$ these data belong to disjoint sets of seeds. Since inactive seeds carry no marks, $\mathcal N=\bigcap_{g\in\mathcal G}\mathcal N_g$, and the events $\mathcal N_g$ are conditionally independent. Let $\psi_A(g)$ be the probability of $\mathcal N_g$ for the process started from $A\cap U(g)$, conditional on the seeds of $g$ being active with the radii prescribed by $g$ and all other seeds of $A\cap U(g)$ being inactive. Then $\Pb(\mathcal N\mid\mathcal A,(j_v))=\prod_{g\in\mathcal G}\psi_A(g)$, which gives~\eqref{eq:polymer}.
+\end{proof}
+
+All terms of~\eqref{eq:polymer} are nonnegative, and this is what makes the cut bound short: no cancellation has to be controlled, only the total weight of the groups that meet the cut.
+
+\subsection{Groups that contain a given polymer}
+The next lemma is the form of the Koteck\'y--Preiss criterion~\cite{KP86}
+that we need; we give the proof, which is a few lines.
+
+\begin{lemma}\label{lem:connected}
+Let $\mathcal P$ be a countable set with a symmetric relation $\sim$, a weight $w:\mathcal P\to[0,\infty)$ and a function $a:\mathcal P\to(0,\infty)$ such that
+\begin{equation}\label{eq:KP}
+ \sum_{\pi'\sim\pi}w(\pi')e^{a(\pi')}\le a(\pi)\qquad\text{for every }\pi\in\mathcal P .
+\end{equation}
+Then for every $\pi_0\in\mathcal P$ the sum of $\prod_{\pi\in g}w(\pi)$ over all finite sets $g\ni\pi_0$ that are connected for $\sim$ is at most $w(\pi_0)e^{a(\pi_0)}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma_n(\pi_0)$ be the same sum restricted to sets with at most $n$ elements. We show $\Sigma_n(\pi_0)\le w(\pi_0)e^{a(\pi_0)}$ by induction on $n$; the case $n=1$ is clear. Let $g\ni\pi_0$ be connected with at most $n$ elements. The components of $g\setminus\{\pi_0\}$ are connected sets $g_1,\dots,g_m$ with fewer than $n$ elements, and each contains an element related to $\pi_0$; fix an enumeration of $\mathcal P$ and let $\pi_i$ be the first element of $g_i$ related to $\pi_0$. The set $g$ is determined by the distinct elements $\pi_1,\dots,\pi_m$ and the sets $g_i\ni\pi_i$. Hence
+\[
+ \Sigma_n(\pi_0)\le w(\pi_0)\prod_{\pi'\sim\pi_0}\bigl(1+\Sigma_{n-1}(\pi')\bigr)\le w(\pi_0)\exp\Bigl(\sum_{\pi'\sim\pi_0}w(\pi')e^{a(\pi')}\Bigr)\le w(\pi_0)e^{a(\pi_0)}
+\]
+by the induction hypothesis and~\eqref{eq:KP}.
+\end{proof}
+
+\begin{lemma}\label{lem:tripod}
+Let $Y$ be the union of at most three geodesic rays that start at a common vertex and pairwise meet only there, and let $y$ be a vertex of $\T$. For every integer $\ell\ge0$ at most $3\ell+1$ vertices of $Y$ are at distance at most $\ell$ from $y$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the common vertex and $y'$ the vertex of $Y$ nearest to $y$. A vertex of $Y$ at distance at most $\ell$ from $y$ is at distance at most $\ell$ from $y'$, so we may assume $y\in Y$. Let $m$ be the distance from $y$ to $c$. If $m>\ell$, the vertices in question lie on the ray of $y$ and there are at most $2\ell+1$ of them. If $m\le\ell$, there are at most $m+\ell+1$ of them on the ray of $y$, the vertex $c$ included, and at most $\ell-m$ on each of the other two rays. The total is at most $3\ell+1-m$.
+\end{proof}
+
+\begin{lemma}\label{lem:kpnum}
+Let $a=13/20$. For $d\ge100$ and $\lambda\ge1-2/d$,
+\begin{equation}\label{eq:kpnum}
+ \sum_{j\ge1}3(1+j)\,w_j\,e^{aj}\le 0.63<a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:rs} and~\eqref{eq:wj}, $w_1\le s_*$ and $w_j\le\mathrm{Cat}(j-1)r_*^{j-1}$. The term $j=1$ is at most $6s_*e^{a}<0.2346$, the term $j=2$ is at most $9r_*e^{2a}<0.3509$ and the term $j=3$ is at most $24r_*^2e^{3a}<0.0191$. For $j\ge4$ we use $\mathrm{Cat}(j-1)\le4^{j-1}$. With $\varrho=4r_*e^{a}<0.0815$,
+\[
+ \sum_{j\ge4}3(1+j)e^{a}\varrho^{j-1}=3e^{a}\varrho^{3}\Bigl(\frac{5}{1-\varrho}+\frac{\varrho}{(1-\varrho)^2}\Bigr)<0.0173 .
+\]
+The four numbers add up to less than $0.622$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hcut}]
+If $A_1$ or $A_2$ is empty there is nothing to prove, since $q(\emptyset)=1$. Let $y_1,y_2$ be the endpoints of $e$. Take $\mathcal P$ to be the set of polymers, $\sim$ the relation of being linked and $a(\pi)=aj$ for $\pi=(v,j)$, with $a=13/20$. A polymer $(v',j')$ linked to $(v,j)$ has $v'\ne v$ at distance at most $j+j'$ from $v$, and by Lemma~\ref{lem:tripod} there are at most $3(j+j')\le 3j(1+j')$ such seeds. So the left side of~\eqref{eq:KP} is at most $j\sum_{j'}3(1+j')w_{j'}e^{aj'}$, and~\eqref{eq:KP} holds by Lemma~\ref{lem:kpnum}. Every group is a finite connected subset of $\mathcal P$. If $U(g)$ contains $y_i$, then some polymer $(v,j)\in g$ has $v$ at distance at most $j$ from $y_i$, and there are at most $3j+1$ such seeds for each $j$. By Lemma~\ref{lem:connected} and Lemma~\ref{lem:kpnum}, the total weight of the groups $g$ for which $U(g)$ contains $y_1$ or $y_2$ satisfies
+\[
+ \Lambda:=\sum_{g:\ U(g)\cap\{y_1,y_2\}\ne\emptyset}w(g)\le 2\sum_{j\ge1}(3j+1)\,w_je^{aj}\le 2a .
+\]
+Split each $\mathcal G$ in~\eqref{eq:polymer} into the set $\mathcal G'$ of its groups $g$ with $U(g)\cap\{y_1,y_2\}\ne\emptyset$ and the rest $\mathcal G''$. All terms are nonnegative and $\psi_A\le1$, so, dropping the constraint that the groups of $\mathcal G'$ be compatible with each other and with those of $\mathcal G''$,
+\[
+ Z_A\le\Bigl(\sum_{\mathcal G'}\prod_{g\in\mathcal G'}w(g)\Bigr)Z_A^{0}\le e^{\Lambda}Z_A^{0},
+\]
+where $Z_A^0$ is the sum~\eqref{eq:polymer} restricted to the sets $\mathcal G$ none of whose groups has $y_1$ or $y_2$ in $U(g)$. For such a group, $U(g)$ is a connected set of vertices that contains neither endpoint of $e$, so it lies on one side of $e$. If it lies on the side of $A_1$, its seeds are in $A_1$ and $A\cap U(g)=A_1\cap U(g)$, so $g$ is a group for the seed set $A_1$ with $\psi_{A}(g)=\psi_{A_1}(g)$. Groups on different sides are compatible. Hence $Z_A^0$ is the product of two sums of the form~\eqref{eq:polymer}, one for $A_1$ and one for $A_2$, each restricted to some of its terms, and $Z_A^0\le Z_{A_1}Z_{A_2}$. By~\eqref{eq:qN} and~\eqref{eq:polymer}, $q(A)=(xp_0)^{|A|}Z_A$, and likewise for $A_1$ and $A_2$. Since $|A|=|A_1|+|A_2|$, we get $q(A)\le e^{2a}q(A_1)q(A_2)$.
+\end{proof}
+
+\subsection{Two-sided bounds and the lower bound for the percolation probability}
+Let $q_n=q(P_n)$ and $\gamma=\lim_n q_n^{1/n}$ as in Section~\ref{sec:geodesic}, and put $C_0=e^{13/10}$.
+
+\begin{corollary}\label{cor:hbounds}
+Let $d\ge100$ and $\lambda\ge1-2/d$. Then $C_0^{-1}\gamma^n\le q_n\le\gamma^n$ for all $n\ge1$. If $A$ is the union of two geodesic paths with the same first vertex, then $q(A)\le C_0\gamma^{|A|}$.
+\end{corollary}
+
+\begin{proof}
+The upper bound $q_n\le\gamma^n$ is~\eqref{eq:supermult}. By Proposition~\ref{prop:hcut}, $q_{n+m}\le C_0q_nq_m$, so $n\mapsto C_0q_n$ is submultiplicative and $\gamma=\inf_n(C_0q_n)^{1/n}$, which is the lower bound. Let $A$ be the union of two paths from a vertex $o$. If one contains the other, $A$ is a path. Otherwise let $y$ be the last common vertex, and cut the edge from $y$ to the next vertex of the first path. This splits $A$ into a path $A_1$ and a path $A_2$ through $y$, and $A$ lies on three rays from $y$. Proposition~\ref{prop:hcut} gives $q(A)\le C_0\gamma^{|A_1|}\gamma^{|A_2|}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:healthy}\,(iii)]
+Let $d\ge100$. By Theorem~\ref{thm:healthy}\,(i) and~\cite[Theorem~2.4]{FJ26}, $1-1/d\le\lc\le1+1/(d-2)$, and $(d-1)\gamma(\lc)=1$ by Theorem~\ref{thm:geodesic}. Let $1-2/d\le\lambda<\lc$ and $\mu=(d-1)\gamma(\lambda)$. We have $(d-2)^2\lambda\lc\ge1$, so Lemma~\ref{lem:rate} with $z=\lc$ gives $\gamma(\lc)\le\frac{1+(d-2)\lambda}{1+(d-2)\lc}\gamma(\lambda)$, that is,
+\begin{equation}\label{eq:muslope}
+ \mu\ge\frac{1+(d-2)\lc}{1+(d-2)\lambda},\qquad 1-\frac1\mu\ge\frac{(d-2)(\lc-\lambda)}{1+(d-2)\lc}\ge\frac{(d-2)(\lc-\lambda)}{d}.
+\end{equation}
+By Corollary~\ref{cor:hbounds} the healthy set satisfies the hypotheses of Lemma~\ref{lem:second} with the constant $C_0$, and $\gamma(\lambda)\ge\gamma(\lc)=1/(d-1)$. Hence
+\[
+ \theta^{\mathrm{hea}}(\lambda)\ge\frac{\gamma(\lambda)}{C_0^{3}}\Bigl(1-\frac1\mu\Bigr)\ge\frac{e^{-39/10}(d-2)}{d(d-1)}\,(\lc-\lambda).
+\]
+Since $\theta^{\mathrm{hea}}(\lambda)=0$ for $\lambda\ge\lc$, the right derivative of $\theta^{\mathrm{hea}}$ at $\lc$ is $0$, while the difference quotients from the left are at most $-e^{-39/10}(d-2)/(d(d-1))$. So $\theta^{\mathrm{hea}}$ is not differentiable at $\lc$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:healthy}\,(iv)]
+Let $d\ge100$, and let $c,C$ denote positive constants that depend only on $d$. Let $\mathcal C$ be the healthy component of $o$, with $\mathcal C=\emptyset$ if $o$ is infected.
+
+\emph{Radius at $\lc$.} The upper bound is Theorem~\ref{thm:healthy}\,(i). At $\lambda=\lc$ we have $\mu=1$, and Lemma~\ref{lem:second} gives $\Pb(Z_n>0)\ge\gamma/(C_0^3(n+1))$; on $\{Z_n>0\}$ the component $\mathcal C$ contains a vertex at distance $n$ from $o$.
+
+\emph{Volume at $\lc$.} The upper bound is Theorem~\ref{thm:healthy}\,(i). For the lower bound let $Z_j$ be as in Lemma~\ref{lem:second} and $S_R=\sum_{j=R}^{2R}Z_j$. By that lemma with $\mu=1$, $\E S_R\ge(R+1)\gamma/C_0$ and, by Minkowski's inequality, $\E S_R^2\le\bigl(\sum_{j=R}^{2R}(\E Z_j^2)^{1/2}\bigr)^2\le C_0\gamma(R+1)^2(2R+1)$. The event $\{S_R>0\}$ equals $\{Z_R>0\}$ and has probability at most $C/R$ by the radius bound, so $m_R:=\E[S_R\mid S_R>0]=\E S_R/\Pb(S_R>0)\ge cR^2$. The Paley--Zygmund inequality for the law of $S_R$ conditioned on $\{S_R>0\}$ gives
+\[
+ \Pb\bigl(S_R\ge\tfrac12m_R\bigr)\ge\Pb(S_R>0)\,\frac{m_R^2}{4\,\E[S_R^2\mid S_R>0]}=\frac{(\E S_R)^2}{4\,\E S_R^2}\ge\frac cR .
+\]
+Since $|\mathcal C|\ge S_R$, we get $\Pb(|\mathcal C|\ge cR^2)\ge c/R$ for all $R\ge1$, which is the lower bound $\Pb(|\mathcal C|\ge N)\ge cN^{-1/2}$.
+
+\emph{Expected size above $\lc$.} Let $\lc<\lambda\le\lc+1$ and $\mu=(d-1)\gamma(\lambda)$. There are $d(d-1)^{n-1}$ vertices at distance $n\ge1$ from $o$, so
+\[
+ \E|\mathcal C|=q_1+\sum_{n\ge1}d(d-1)^{n-1}q_{n+1},
+\]
+and by Corollary~\ref{cor:hbounds} this lies between $c\sum_{n\ge0}\mu^n$ and $C\sum_{n\ge0}\mu^n$. Lemma~\ref{lem:rate}, now with the pair $\lc<\lambda$, gives $\mu\le(1+(d-2)\lc)/(1+(d-2)\lambda)$, so $1-\mu\ge c(\lambda-\lc)$, and Proposition~\ref{prop:lipschitz} gives $1-\mu\le C(\lambda-\lc)$. Hence $c/(\lambda-\lc)\le\E|\mathcal C|\le C/(\lambda-\lc)$.
+\end{proof}
+
+\section{The infected side in large degree: density and threshold}\label{sec:infected-threshold}
+
+In this section the infection rate is of the form
+\begin{equation}\label{eq:window}
+ 0<\lambda\le\frac1d+\frac{\alpha_0}{d^2},\qquad d\ge\max(64,\alpha_0),
+\end{equation}
+for a constant $\alpha_0\ge1$, so that $\lambda\le2/d$ and the bounds~\eqref{eq:greenbounds} hold: $\beta\le3/d$ and $g\le2$. By Lemma~\ref{lem:edge} below, $\rho\le1-1/(d\lambda)$, and therefore
+\begin{equation}\label{eq:rhoup}
+ \rho\le\frac{\alpha_0}{d}.
+\end{equation}
+
+\subsection{Domains, bushes and a product bound}\label{sec:bushes}
+\phantomsection\label{def:13}We use the domains $(\mathsf D,\mathsf G)$ of Section~\ref{sec:domains}: $\mathsf D$ is a connected set of vertices and $\mathsf G$ a finite set of vertices outside $\mathsf D$, the ghosts, each adjacent to $\mathsf D$. Recall that a seed $v\in\mathsf D$ \emph{exits} if the infection from $(v,0)$ inside $\mathsf D$ contains, at some time, a vertex that sends an arrow to a ghost at that time, and \emph{succeeds} if it exits or the infection inside $\mathsf D$ survives; $u_{\mathsf D}(S)$ and $e_{\mathsf D}(S)$ are the probabilities that all seeds of $S$ succeed and that all exit. For $\mathsf D=V(\T)$ and $\mathsf G=\emptyset$ these are $u(S)$ and $0$.
+
+Let $S\subset\mathsf D$ be finite and nonempty. \phantomsection\label{def:14}The \emph{hull} $H$ is the smallest subtree of $\T$ that contains $S\cup\mathsf G$. Its vertices other than the ghosts lie in $\mathsf D$, and a ghost is a leaf of $H$ because it has one neighbour in $\mathsf D$. Let $\Delta\ge1$ be an upper bound for the degrees in $H$. For a vertex $y$ of $H$ that is not a ghost, the \emph{bush} $B(y)$ is the set of vertices of $\mathsf D$ whose nearest vertex of $H$ is $y$. The bushes partition $\mathsf D$, and the only edges between different bushes, or between a bush and a ghost, are the edges of $H$. An arrow along a directed edge of $H$ is a \emph{hull arrow}. For $t\ge0$ let $\zeta^{y,t}$ be the infection from $(y,t)$ inside $B(y)$, and define the events
+\begin{align*}
+ N^{e}(y,t)&=\{\text{at some time }\tau>t\text{ there is a hull arrow out of }y\text{ and }y\in\zeta^{y,t}_\tau\},\\
+ N(y,t)&=N^{e}(y,t)\cup\{\zeta^{y,t}\text{ survives}\}.
+\end{align*}
+The process $\zeta^{y,t}$ is determined by the marks inside $B(y)$ after time $t$, and the hull arrows out of $y$ form a Poisson process of rate $\lambda\deg_H(y)$ that is independent of it. The expected time that $y$ spends in $\zeta^{y,t}$ is at most $\int_0^\infty m_\tau(y,y)\,d\tau=g$ by~\eqref{eq:mt} and~\eqref{eq:green}, and $\zeta^{y,t}$ survives with probability at most $\rho$. Hence, with~\eqref{eq:rhoup},
+\begin{equation}\label{eq:Nbound}
+ \Pb\bigl(N^e(y,t)\bigr)\le\Delta\lambda g\le\frac{4\Delta}{d},\qquad \Pb\bigl(N(y,t)\bigr)\le\rho+\Delta\lambda g\le\frac{c_1}{d},\qquad c_1:=\alpha_0+4\Delta .
+\end{equation}
+
+\begin{lemma}\label{lem:crude}
+Assume~\eqref{eq:window}. In every domain, $u_{\mathsf D}(S)\le(c_1/d)^{|S|}$ and $e_{\mathsf D}(S)\le(4\Delta/d)^{|S|}$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in S$ succeed, and take an infection path inside $\mathsf D$ from $(v,0)$ that is infinite or ends with an arrow into a ghost. If the path never uses a hull arrow, it stays in $B(v)$ and $\zeta^{v,0}$ survives. Otherwise, up to its first hull arrow it stays in $B(v)$, and this arrow leaves from $v$, the only vertex of $B(v)$ on $H$. In both cases $N(v,0)$ occurs, and if $v$ exits then $N^e(v,0)$ occurs. The events $N(v,0)$, $v\in S$, are determined by marks in disjoint bushes and by hull arrows out of different vertices, so they are independent, and~\eqref{eq:Nbound} gives the two bounds.
+\end{proof}
+
+\subsection{Seeds in different components}
+The next proposition replaces a correlation inequality for disjoint occurrence: up to a factor $1/d$, sets of seeds with no edge between them succeed independently.
+
+\begin{proposition}\label{prop:sep}
+Assume~\eqref{eq:window} and $d\ge2\Delta c_1$. Let $S\subset\mathsf D$ have $k$ elements and let $C_1,\dots,C_p$ be the components of the subgraph of $\T$ induced by $S$. Then
+\[
+ u_{\mathsf D}(S)\le\prod_{i=1}^pu_{\mathsf D}(C_i)+k(k+1)\Delta^{k}\Bigl(\frac{c_1}{d}\Bigr)^{k+1},\qquad
+ e_{\mathsf D}(S)\le\prod_{i=1}^pe_{\mathsf D}(C_i)+k(k+1)\Delta^{k}\Bigl(\frac{c_1}{d}\Bigr)^{k+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+We treat $u_{\mathsf D}$; the proof for $e_{\mathsf D}$ is the same with $N^e$ in place of $N$ and exit in place of success. Let $Z$ be the set of vertices of $H$ that are neither seeds nor ghosts. A path in $H$ between seeds of different components contains a vertex of $Z$, since a path all of whose vertices are seeds stays in one component, and ghosts are leaves. Let $\mathsf D_i=\bigcup_{y\in C_i}B(y)$. This is the component of $\mathsf D\setminus Z$ that contains $C_i$, and its only neighbours outside itself are vertices of $Z$ and ghosts; let $\mathsf G_i$ be the set of these ghosts. Let $R_i$ be the event that every seed of $C_i$ succeeds in the domain $(\mathsf D_i,\mathsf G_i)$. The events $R_i$ depend on marks in disjoint sets, so they are independent, and $\Pb(R_i)\le u_{\mathsf D}(C_i)$ because a seed that succeeds in $(\mathsf D_i,\mathsf G_i)$ succeeds in $(\mathsf D,\mathsf G)$. Therefore
+\[
+ u_{\mathsf D}(S)\le\prod_iu_{\mathsf D}(C_i)+\sum_{s\in S}\Pb\bigl(\mathcal E_s\bigr),
+\]
+where $\mathcal E_s$ is the event that all seeds succeed in $(\mathsf D,\mathsf G)$ and $s$ does not succeed in $(\mathsf D_i,\mathsf G_i)$, $C_i$ being the component of $s$.
+
+Fix $s\in C_i$ and assume $\mathcal E_s$. Take a path from $(s,0)$ inside $\mathsf D$ that is infinite or ends with an arrow into a ghost. It cannot stay in $\mathsf D_i$, so it enters some $z\in Z$ at a time $t_*$, by a hull arrow from a vertex of $C_i$. Up to time $t_*$ the path stays in $\mathsf D_i$, and its hull arrows cut it into pieces, each inside one bush. This gives an integer $m\ge0$, seeds $y_0=s,y_1,\dots,y_m\in C_i$ with $y_{j-1}$ adjacent to $y_j$, and times $0=t_0<t_1<\dots<t_{m+1}=t_*$ such that, with $y_{m+1}=z$,
+\begin{equation}\label{eq:chain}
+ \text{there is a hull arrow from }y_j\text{ to }y_{j+1}\text{ at time }t_{j+1},\ \text{and}\ y_j\in\zeta^{y_j,t_j}_{t_{j+1}}\qquad(0\le j\le m).
+\end{equation}
+After time $t_*$ the path starts at $(z,t_*)$ and is infinite or ends at a ghost, so $N(z,t_*)$ occurs, by the argument in the proof of Lemma~\ref{lem:crude}. Finally $N(s',0)$ occurs for every seed $s'$.
+
+Fix the sequence $\mathsf w=(y_0,\dots,y_m,z)$, let $Y(\mathsf w)=\{y_0,\dots,y_m\}$, and let $M_{\mathsf w}$ be the number of choices of hull arrows at times $t_1<\dots<t_{m+1}$ for which~\eqref{eq:chain} and $N(z,t_{m+1})$ hold. The events in~\eqref{eq:chain} concern marks inside the bushes $B(y_j)$ during the disjoint time intervals $[t_j,t_{j+1}]$, and $N(z,t_{m+1})$ concerns marks inside $B(z)$ and hull arrows out of $z$. These are independent of the hull arrows out of the seeds, which form Poisson processes of rate $\lambda$ on the directed edges, and independent of each other. By the formula for the factorial moment measures of a Poisson process and by~\eqref{eq:Nbound},
+\[
+ \E M_{\mathsf w}\le\lambda^{m+1}\int_{0<t_1<\dots<t_{m+1}}\prod_{j=0}^{m}m_{t_{j+1}-t_j}(y_j,y_j)\ \frac{c_1}{d}\ dt_1\cdots dt_{m+1}\le(\lambda g)^{m+1}\frac{c_1}{d}.
+\]
+The event $\{M_{\mathsf w}\ge1\}$ is determined by the marks in the bushes of $Y(\mathsf w)\cup\{z\}$ and the hull arrows out of these vertices, so it is independent of the events $N(s',0)$, $s'\in S\setminus Y(\mathsf w)$, which are independent of each other. With~\eqref{eq:Nbound} and $\lambda g\le4/d\le c_1/d$,
+\[
+ \Pb(\mathcal E_s)\le\sum_{\mathsf w}\Bigl(\frac{c_1}{d}\Bigr)^{m+2+k-|Y(\mathsf w)|} .
+\]
+There are at most $\Delta^{m+1}$ sequences $\mathsf w$ with a given $m$, and $|Y(\mathsf w)|\le\min(m+1,k)$. The sequences with $m+1\le k$ contribute at most $k\Delta^{k}(c_1/d)^{k+1}$. Those with $m+1=k+i$, $i\ge1$, contribute at most $\Delta^{k}(c_1/d)^{k+1}(\Delta c_1/d)^{i}$, and the sum over $i$ is at most $\Delta^k(c_1/d)^{k+1}$ because $\Delta c_1/d\le1/2$. Hence $\Pb(\mathcal E_s)\le(k+1)\Delta^k(c_1/d)^{k+1}$, and summing over $s$ proves the claim.
+\end{proof}
+
+\subsection{Two seeds, the survival threshold and the density}
+\begin{lemma}\label{lem:two}
+Let $2\lambda\sqrt{d-1}<1$ and let $v\ne w$ be vertices. Then
+\[
+ \rho^2\le\Pb(v\in X_\lambda,\ w\in X_\lambda)\le\rho^2+\rho\,G(v,w).
+\]
+\end{lemma}
+
+\begin{proof}
+The lower bound is positive association. For the upper bound let $\mathcal C=\{(y,t):y\in\xi^{v}_t\}$ and let $\eta$ be the infection from $(w,0)$ that avoids $\mathcal C$, as in Lemma~\ref{lem:avoid}. By that lemma the probability that $\xi^v$ survives and $\eta$ survives is at most $\rho^2$.
+
+Suppose that $\xi^v$ and $\xi^w$ survive and $\eta$ dies out. Take an infinite infection path $\varpi$ from $(w,0)$. It meets $\mathcal C$; let $t$ be the first time at which its position is in $\xi^v_t$. Almost surely no two marks have the same time, so at time $t$ there is exactly one arrow, from some $y$ to a neighbour $z$, and one of two things happens: $\varpi$ jumps from $y$ to $z\in\xi^v_{t-}$, or $\varpi$ is at $z$ and $y\in\xi^v_{t-}$. In both cases there are two infection paths on $[0,t)$ with no common point, one from $(v,0)$ and one from $(w,0)$, that end at the two endpoints of the arrow, and the infection from $(z,t)$ survives. The last event depends on the marks after time $t$ and has probability $\rho$. The expected number of pairs of infection paths on $[0,t)$ with no common point, from $(v,0)$ to $y$ and from $(w,0)$ to $z$, is at most $m_t(v,y)m_t(w,z)$ by~\eqref{eq:mt2}. Since arrows have intensity $\lambda\,dt$ on each directed edge, the probability of the event considered is at most
+\[
+ \begin{aligned}
+ \rho\lambda\int_0^\infty\sum_{y\sim z}\bigl(m_t(v,y)m_t(w,z)+m_t(v,z)m_t(w,y)\bigr)dt
+ &=2\rho\lambda\int_0^\infty e^{-2t}\bigl(Ae^{2\lambda tA}\bigr)_{vw}\,dt\\
+ &=\rho\sum_{n\ge1}\lambda^n(A^n)_{vw},
+ \end{aligned}
+\]
+where $A$ is the adjacency operator of $\T$. The right side is $\rho\,G(v,w)$ because $v\ne w$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+Let $o,o'$ be adjacent vertices, let $o''\ne o$ be a neighbour of $o'$, and let $u_2=u(\{o,o'\})$, $u_3=u(\{o,o',o''\})$. Then
+\begin{equation}\label{eq:edge}
+ u_2=\rho\Bigl(1-\frac1{d\lambda}\Bigr),\qquad \Pb(o\in X_\lambda,\ o''\in X_\lambda)-u_3=\rho\,\mathsf L(\lambda),\qquad \mathsf L(\lambda):=\frac{(d-1)\lambda-1}{d(d-1)\lambda^2}.
+\end{equation}
+In particular, if $\rho>0$ then $\rho\le1-1/(d\lambda)$ and $\lambda\ge1/(d-1)$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:stat} for $J=\{o\}$ gives $\rho=\lambda d(\rho-u_2)$, the first identity. For $J=\{o,o'\}$ it gives
+\[
+ 2u_2=2\lambda\bigl[(\rho-u_2)+(d-1)\bigl(\Pb(o,o''\in X_\lambda)-u_3\bigr)\bigr],
+\]
+where the first term comes from the arrow along the edge and the second from the $d-1$ other neighbours of the vertex that is not infected. Solving, and inserting the first identity,
+\[
+ \Pb(o,o''\in X_\lambda)-u_3=\frac{(1+\lambda)u_2-\lambda\rho}{\lambda(d-1)}=\rho\,\frac{d\lambda-1-\lambda}{d(d-1)\lambda^2}.
+\]
+By positive association $u_2\ge\rho^2$, which gives $\rho\le1-1/(d\lambda)$ when $\rho>0$, and the left side of the second identity is nonnegative, which gives $\mathsf L(\lambda)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:infected}\,(i) and (ii)]
+(i) Lemma~\ref{lem:edge} shows that $\rho(\lambda)>0$ implies $\lambda\ge1/(d-1)$, so $\lambda_1\ge1/(d-1)$. Let $d\ge64$ and $\lambda_1<\lambda\le1/(d-2)$; the interval is nonempty because $\lambda_1<1/(d-2)$~\cite{Pem92}. Then $\lambda\le2/d$, and by~\eqref{eq:edge} and Lemma~\ref{lem:two}, after division by $\rho>0$,
+\[
+ \mathsf L(\lambda)\le\rho(\lambda)+g\beta^2\le\rho(\lambda)+\frac{18}{d^2}.
+\]
+The function $\rho$ is continuous and vanishes below $\lambda_1$~\cite[Lemma~3.1]{Shm26}, so $\rho(\lambda)\to0$ as $\lambda\downarrow\lambda_1$, and $\mathsf L(\lambda_1)\le18/d^2$. Since $d(d-1)\lambda_1^2\le d(d-1)/(d-2)^2\le2$, we get $(d-1)\lambda_1-1\le36/d^2$, and $36/(d^2(d-1))\le37/d^3$.
+
+(ii) Fix $\alpha>1$ and let $\lambda=1/d+\alpha/d^2$, so that~\eqref{eq:window} holds with $\alpha_0=\alpha$ for large $d$. A direct computation gives $\mathsf L(\lambda)=(\alpha-1)/d+O(d^{-2})$. By (i), $\lambda>\lambda_1$ for large $d$, so $\rho>0$, and as above $\rho\ge\mathsf L(\lambda)-18/d^2$. In the other direction, $\rho^2\le\Pb(o,o''\in X_\lambda)=\rho\,\mathsf L(\lambda)+u_3$ and $u_3\le((\alpha+8)/d)^3$ by Lemma~\ref{lem:crude} with $\Delta=2$. Dividing by $\rho\ge(\alpha-1)/(2d)$ gives $\rho\le\mathsf L(\lambda)+O(d^{-2})$.
+\end{proof}
+
+\subsection{Paths in the tree: percolation above \texorpdfstring{$\coth 1$}{coth 1}}
+\phantomsection\label{def:15}Fix $\alpha>1$, put $v=\alpha-1$ and $\lambda=1/d+\alpha/d^2$. Define $U_0=1$, $U_1=v$ and
+\begin{equation}\label{eq:Urec}
+ nU_n=2(1+v)U_{n-1}+(2+v)\sum_{i=1}^{n-2}U_iU_{n-1-i}\qquad(n\ge2).
+\end{equation}
+
+\begin{lemma}\label{lem:bulk}
+For every $n\ge1$, $\liminf_{d\to\infty}d^nu_n\ge U_n$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$ this is Theorem~\ref{thm:infected}\,(ii). Let $n\ge2$ and let $x_1,\dots,x_n$ be the vertices of $P_n$. Lemma~\ref{lem:stat} gives
+\[
+ nu_n=\lambda\sum_{i=1}^n\sum_{w\sim x_i}\Pb\bigl(P_n\setminus\{x_i\}\subset X_\lambda,\ x_i\notin X_\lambda,\ w\in X_\lambda\bigr).
+\]
+Let $c_i\in\{1,2\}$ be the number of neighbours of $x_i$ in $P_n$. For such a neighbour $w$ the probability is $u(P_n\setminus\{x_i\})-u_n$. For each of the other $d-c_i$ neighbours it is
+\[
+ u\bigl((P_n\setminus\{x_i\})\cup\{w\}\bigr)-u(P_n\cup\{w\})\ge\rho\,u(P_n\setminus\{x_i\})-u(P_n\cup\{w\})
+\]
+by positive association, and again by positive association $u(P_n\setminus\{x_i\})\ge u_{i-1}u_{n-i}$ with $u_0=1$. By Lemma~\ref{lem:crude} with $\Delta=3$, $u_n\le(c_1/d)^n$ and $u(P_n\cup\{w\})\le(c_1/d)^{n+1}$. Hence
+\[
+ n\,d^nu_n\ge d\lambda\sum_{i=1}^n\bigl(c_i+(d-c_i)\rho\bigr)\,d^{i-1}u_{i-1}\,d^{n-i}u_{n-i}-O(d^{-1}).
+\]
+As $d\to\infty$ we have $d\lambda\to1$ and $(d-c_i)\rho\to v$, and by induction the lower limit of the right side is at least $\sum_i(c_i+v)U_{i-1}U_{n-i}$, which is the right side of~\eqref{eq:Urec}.
+\end{proof}
+
+\phantomsection\label{def:16}Let $F(z)=\sum_{n\ge1}U_nz^n$. The recursion~\eqref{eq:Urec} is equivalent to $F(0)=0$ and
+\begin{equation}\label{eq:Fode}
+ F'=v+2(1+v)F+(2+v)F^2=(1+F)\bigl(v+(2+v)F\bigr)
+\end{equation}
+as an identity of formal power series, and this determines the coefficients. With
+\[
+ \mathsf D(z)=2+v-ve^{2z}
+\]
+the function $2/\mathsf D-1$ vanishes at $0$ and satisfies~\eqref{eq:Fode}: its derivative is $4ve^{2z}/\mathsf D^2$, and $(1+F)(v+(2+v)F)=(2/\mathsf D)\cdot(2(2+v)-2\mathsf D)/\mathsf D=4ve^{2z}/\mathsf D^2$. Hence
+\begin{equation}\label{eq:Fclosed}
+ F(z)=\frac{2}{2+v-ve^{2z}}-1=\frac{v(e^{2z}-1)}{2+v-ve^{2z}} .
+\end{equation}
+The coefficients $U_n$ are positive and the radius of convergence of $F$ is the zero $z_*=\frac12\log(1+2/v)$ of $\mathsf D$. We have $z_*<1$ if and only if $v>2/(e^2-1)$, that is, $\alpha>1+2/(e^2-1)=\coth1$.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:infected}\,(iii)]
+Let $\alpha>\coth1$. Then $\limsup_nU_n^{1/n}=1/z_*>1$, so $U_n>1$ for some $n$. By Lemma~\ref{lem:bulk}, $(d-1)^nu_n=(1-1/d)^nd^nu_n>1$ for all large $d$, hence $(d-1)\gamma_+\ge((d-1)^nu_n)^{1/n}>1$ by~\eqref{eq:supermult}, and $\theta^{\mathrm{inf}}(\lambda)>0$ by Theorem~\ref{thm:geodesic}. So $\lp\le1/d+\alpha/d^2$ for all large $d$.
+\end{proof}
+
+\subsection{Cells: no percolation below \texorpdfstring{$\coth 1$}{coth 1}}
+\phantomsection\label{def:17}Fix an integer $\kappa\ge1$ and a geodesic path $I=(x_1,\dots,x_\kappa)$, and extend it to a bi-infinite geodesic $(x_i)_{i\in\mathbb Z}$. The \emph{cell} of $I$ is the domain whose vertex set $\mathsf D_I$ consists of all vertices whose nearest vertex on the bi-infinite geodesic belongs to $I$, with the two ghosts $x_0$ and $x_{\kappa+1}$. We write $u_I$ and $e_I$ for $u_{\mathsf D_I}$ and $e_{\mathsf D_I}$.
+
+\begin{lemma}\label{lem:cells}
+For every $\lambda>0$ and $\kappa\ge1$, $\gamma_+\le u_I(I)^{1/\kappa}$.
+\end{lemma}
+
+\begin{proof}
+The cells of the paths $I_j=(x_{(j-1)\kappa+1},\dots,x_{j\kappa})$, $j\ge1$, are disjoint. If a vertex of $I_j$ is in $X_\lambda$, an infinite infection path from it stays in the cell of $I_j$ or leaves it, and it can only leave it by an arrow into one of the two ghosts. So $P_{j\kappa}\subset X_\lambda$ implies that all vertices of $I_i$ succeed in the cell of $I_i$, for $1\le i\le j$. These events depend on the marks inside the cells and the arrows from the cells to their ghosts, which are disjoint sets of marks. Hence $u_{j\kappa}\le u_I(I)^j$.
+\end{proof}
+
+Let $J\subset I$ be a path with $n$ vertices. Let $L=1$ if the left end of $J$ is $x_1$, so that it is adjacent to a ghost, and $L=0$ otherwise; define $R$ in the same way at the right end. \phantomsection\label{def:18}Define numbers $T^{L,R}_n$ for $L,R\in\{0,1\}$ by $T^{L,R}_0=1$, $T^{L,R}_1=v+L+R$ and
+\begin{equation}\label{eq:Trec}
+ nT^{L,R}_n=(1+v+L)\,T^{0,R}_{n-1}+(1+v+R)\,T^{L,0}_{n-1}+(2+v)\sum_{j=1}^{n-2}T^{L,0}_{j}\,T^{0,R}_{n-1-j}\qquad(n\ge2).
+\end{equation}
+
+\begin{lemma}\label{lem:cellrec}
+Fix $\alpha>1$ and $\kappa$, and let $\lambda=1/d+\alpha/d^2$. For every path $J\subset I$ with $n\ge1$ vertices and flags $L,R$,
+\[
+ \limsup_{d\to\infty}d^{\,n}u_I(J)\le T^{L,R}_n .
+\]
+\end{lemma}
+
+\begin{proof}
+All hulls below are contained in the union of $(x_0,\dots,x_{\kappa+1})$ and one more vertex, so Lemma~\ref{lem:crude} and Proposition~\ref{prop:sep} apply with $\Delta=3$ and $\alpha_0=\alpha$, and their error terms are $O(d^{-k-1})$ for $k$ seeds, with a constant that depends on $\alpha$ and $\kappa$ only.
+
+Let $n=1$ and $J=\{y\}$. If $y$ succeeds, its infection inside the cell survives or reaches the neighbour of a ghost and crosses to it. The first has probability at most $\rho$. By~\eqref{eq:mt} and~\eqref{eq:green} the second has probability at most $\lambda G(y,y')$ for each ghost, where $y'\in I$ is the neighbour of the ghost; this is at most $\lambda g$ if $y=y'$ and at most $\lambda g\beta\le 12/d^2$ otherwise. Since $d\rho\to v$ and $d\lambda g\to1$, the claim holds with $T^{L,R}_1=v+L+R$. The same computation shows that a vertex $w$ of the cell that is not on $I$ has $d\,u_I(\{w\})\le d\rho+O(d^{-1})$.
+
+Let $n\ge2$, $J=(y_1,\dots,y_n)$. In the identity of Lemma~\ref{lem:stat} for the cell we drop the condition that $y_i$ does not succeed, and get
+\begin{equation}\label{eq:cellstat}
+ n\,u_I(J)\le\lambda\sum_{i=1}^n\Bigl[(c_i+h_i)\,u_I(J\setminus\{y_i\})+\sum_{w}u_I\bigl((J\setminus\{y_i\})\cup\{w\}\bigr)\Bigr],
+\end{equation}
+where $c_i$ is the number of neighbours of $y_i$ in $J$, $h_i$ is the number of ghosts adjacent to $y_i$, and $w$ runs over the neighbours of $y_i$ in the cell that are not in $J$. Let $J'=(y_1,\dots,y_{i-1})$ and $J''=(y_{i+1},\dots,y_n)$; one of them is empty if $i\in\{1,n\}$, and $u_I(\emptyset)=1$. When both are nonempty they have flags $(L,0)$ and $(0,R)$ and no edge joins them, so Proposition~\ref{prop:sep} gives
+\[
+ u_I(J\setminus\{y_i\})\le u_I(J')\,u_I(J'')+O(d^{-n}).
+\]
+At most one of the vertices $w$ is on $I$, and its term is at most $(c_1/d)^n$ by Lemma~\ref{lem:crude}. Each of the other $d-2$ is not adjacent to $J'\cup J''$, so by Proposition~\ref{prop:sep} and the case $n=1$ its term is at most
+\[
+ u_I(J')\,u_I(J'')\,u_I(\{w\})+O(d^{-n-1})\le u_I(J')\,u_I(J'')\bigl(\rho+O(d^{-2})\bigr)+O(d^{-n-1}).
+\]
+We multiply~\eqref{eq:cellstat} by $d^n$ and use $d\lambda\to1$, $(d-2)\rho\to v$ and induction on $n$. The index $i=1$ has $c_1+h_1=1+L$ and contributes at most $(1+L+v)T^{0,R}_{n-1}$ in the limit, the index $i=n$ contributes at most $(1+R+v)T^{L,0}_{n-1}$, and an index $1<i<n$ contributes at most $(2+v)T^{L,0}_{i-1}T^{0,R}_{n-i}$. The sum is the right side of~\eqref{eq:Trec}.
+\end{proof}
+
+\phantomsection\label{def:19}Let $Y(z)=\sum_{n\ge1}T^{1,0}_nz^n$ and $W(z)=\sum_{n\ge1}T^{1,1}_nz^n$. By symmetry $T^{0,1}_n=T^{1,0}_n$, and $T^{0,0}_n=U_n$ because~\eqref{eq:Trec} with $L=R=0$ is~\eqref{eq:Urec}. The recursion~\eqref{eq:Trec} is equivalent to $Y(0)=W(0)=0$ and
+\[
+ Y'=(1+Y)\bigl(1+v+(2+v)F\bigr),\qquad W'=(2+v)(1+Y)^2 .
+\]
+With $\mathsf D=2+v-ve^{2z}$ as before, $1+Y=2e^z/\mathsf D$: indeed $(2e^z/\mathsf D)'=(2e^z/\mathsf D)(2+v+ve^{2z})/\mathsf D$ and $1+v+(2+v)F=(2(2+v)-\mathsf D)/\mathsf D$ by~\eqref{eq:Fclosed}. Then $W'=4(2+v)e^{2z}/\mathsf D^2=(1+2/v)F'$, so that
+\begin{equation}\label{eq:Wclosed}
+ T^{1,0}_n=[z^n]\,\frac{2e^z}{2+v-ve^{2z}},\qquad T^{1,1}_n=\Bigl(1+\frac2v\Bigr)U_n\qquad(n\ge1).
+\end{equation}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:infected}\,(iii)]
+Let $1<\alpha<\coth1$. Then $z_*>1$, so $U_n\to0$, and by~\eqref{eq:Wclosed} there is $\kappa$ with $T^{1,1}_\kappa<1$. By Lemma~\ref{lem:cellrec} with $J=I$, $(d-1)^\kappa u_I(I)\le d^\kappa u_I(I)<1$ for all large $d$, and then $(d-1)\gamma_+<1$ by Lemma~\ref{lem:cells}. By Theorem~\ref{thm:geodesic} there is no infinite infected component at $\lambda=1/d+\alpha/d^2$, so $\lp\ge1/d+\alpha/d^2$ for all large $d$. Together with the upper bound this proves $d^2(\lp-1/d)\to\coth1$.
+\end{proof}
+
+\section{The infected transition in large degree}\label{sec:infected-cut}
+
+In this section
+\begin{equation}\label{eq:window2}
+ \lambda=\frac1d+\frac{\alpha}{d^2},\qquad \frac54\le\alpha\le\frac75 ,
+\end{equation}
+and $d$ is so large that~\eqref{eq:window} holds with $\alpha_0=7/5$ and that
+\begin{equation}\label{eq:rholow}
+ \rho(\lambda)\ge\frac{v_0}{d}\quad\text{for all }\lambda\text{ in }\eqref{eq:window2},\qquad v_0:=\frac15 .
+\end{equation}
+This holds for all large $d$: by Theorem~\ref{thm:infected}\,(ii), $d\rho\to1/4$ at $\alpha=5/4$, and $\rho$ is nondecreasing in $\lambda$. Since $5/4<\coth1<7/5$, Theorem~\ref{thm:infected}\,(iii) shows that $\lp$ is an interior point of the interval~\eqref{eq:window2} for all large $d$.
+
+\subsection{Splitting at an edge}
+\begin{lemma}\label{lem:split}
+Let $\lambda>\lambda_1$. Let $y_1,y_2$ be adjacent vertices, let $\mathsf D_i$ be the set of vertices that are nearer to $y_i$ than to the other endpoint, and regard $(\mathsf D_1,\{y_2\})$ and $(\mathsf D_2,\{y_1\})$ as domains with one ghost. Let $A$ be a finite set of vertices and $A_i=A\cap\mathsf D_i$. Then
+\[
+ u(A)\le u(A_1)\,u(A_2)\prod_{i=1,2}\ \sum_{D\subset A_i}\frac{e_{\mathsf D_i}(D)}{\rho^{|D|}} ,
+\]
+where the term $D=\emptyset$ of each sum is $1$.
+\end{lemma}
+
+\begin{proof}
+For $v\in A_1$ let $\xi^{v,1}$ be the infection from $(v,0)$ inside $\mathsf D_1$. For $D\subset A_1$ let $\mathcal G_1(D)$ be the event that $\xi^{v,1}$ survives for every $v\in A_1\setminus D$ and that, for every $v\in D$, $\xi^{v,1}$ dies out and $v$ exits the domain $(\mathsf D_1,\{y_2\})$. Define $\mathcal G_2(D')$ for $D'\subset A_2$ in the same way. If $v\in A_1\cap X_\lambda$ and $\xi^{v,1}$ dies out, an infinite infection path from $(v,0)$ leaves $\mathsf D_1$, and it can only do so by an arrow from $y_1$ to $y_2$; up to the first such arrow it is inside $\mathsf D_1$, so $v$ exits. Hence
+\[
+ \{A\subset X_\lambda\}\subset\bigcup_{D\subset A_1}\ \bigcup_{D'\subset A_2}\mathcal G_1(D)\cap\mathcal G_2(D').
+\]
+The event $\mathcal G_1(D)$ is determined by the marks inside $\mathsf D_1$ and the arrows from $y_1$ to $y_2$, and $\mathcal G_2(D')$ by the marks inside $\mathsf D_2$ and the arrows from $y_2$ to $y_1$, so they are independent. It remains to show
+\begin{equation}\label{eq:G1}
+ \Pb\bigl(\mathcal G_1(D)\bigr)\le e_{\mathsf D_1}(D)\,u(A_1\setminus D)\le e_{\mathsf D_1}(D)\,\frac{u(A_1)}{\rho^{|D|}} .
+\end{equation}
+The second inequality is positive association: $u(A_1)\ge u(A_1\setminus D)\,u(D)\ge u(A_1\setminus D)\rho^{|D|}$. For the first, let $\mathcal C$ be the set of points $(y,t)$ with $y\in\bigcup_{v\in D}\xi^{v,1}_t$ and, for $b\in A_1\setminus D$, let $\eta^b$ be the infection from $(b,0)$ inside $\mathsf D_1$ that avoids $\mathcal C$, as in Lemma~\ref{lem:avoid}. On $\mathcal G_1(D)$ the set $\mathcal C$ is bounded in time. A point that can be reached inside $\mathsf D_1$ from a point of $\mathcal C$ is in $\mathcal C$. So an infinite infection path inside $\mathsf D_1$ from $(b,0)$ cannot meet $\mathcal C$, and on $\mathcal G_1(D)$ every $\eta^b$ survives. By Lemma~\ref{lem:avoid}, applied in the domain $(\mathsf D_1,\{y_2\})$ to the seed sets $D$ and $A_1\setminus D$ and to the event that all seeds of $D$ exit,
+\[
+ \Pb\bigl(\mathcal G_1(D)\bigr)\le e_{\mathsf D_1}(D)\,\Pb\bigl(\text{the infection from }(b,0)\text{ inside }\mathsf D_1\text{ survives for all }b\in A_1\setminus D\bigr),
+\]
+and the last probability is at most $u(A_1\setminus D)$.
+\end{proof}
+
+\subsection{Exits from a ray}
+\phantomsection\label{def:20}Let $(x_i)_{i\ge0}$ be a geodesic ray. The \emph{ray domain} $\mathsf R$ is the set of vertices that are nearer to $x_1$ than to $x_0$, with the single ghost $x_0$. A seed $x_i$, $i\ge1$, exits if its infection inside $\mathsf R$ reaches $x_1$ and an arrow from $x_1$ to $x_0$ follows while $x_1$ is infected.
+
+\begin{lemma}\label{lem:exitcoef}
+Fix $\kappa\ge1$, let $I=(x_1,\dots,x_\kappa)$ and let $e_I$ be the exit probability in the cell of $I$ defined in Section~\ref{sec:infected-threshold}. Then, for every nonempty $S\subset I$ with $j$ elements,
+\[
+ \limsup_{d\to\infty}\ \sup_{0<\lambda\le 1/d+7/(5d^2)}d^{\,j}e_I(S)\le\frac{2^j}{j!}.
+\]
+\end{lemma}
+
+\begin{proof}
+The probability $e_I(S)$ is nondecreasing in $\lambda$, so we take $\lambda=1/d+7/(5d^2)$. Let $E^{L,R}_n$ be the numbers defined by~\eqref{eq:Trec} with $v=0$, that is, $E^{L,R}_0=1$, $E^{L,R}_1=L+R$ and
+\[
+ nE^{L,R}_n=(1+L)E^{0,R}_{n-1}+(1+R)E^{L,0}_{n-1}+2\sum_{i=1}^{n-2}E^{L,0}_iE^{0,R}_{n-1-i}.
+\]
+By induction, $E^{0,0}_n=0$, $E^{1,0}_n=E^{0,1}_n=1/n!$ and $E^{1,1}_n=2^n/n!$ for $n\ge1$; for the last one, $(2+2+2\sum_{i=1}^{n-2}\binom{n-1}{i})/(n-1)!=2^n/(n-1)!$. We claim that for a path $J\subset I$ with $n$ vertices and flags $L,R$,
+\begin{equation}\label{eq:Erec}
+ \limsup_{d\to\infty}d^{\,n}e_I(J)\le E^{L,R}_n .
+\end{equation}
+The proof is that of Lemma~\ref{lem:cellrec}, with Lemma~\ref{lem:stat} for exits, and with the bounds of Lemma~\ref{lem:crude} and Proposition~\ref{prop:sep} for $e_I$. A single vertex $y\in I$ exits with probability at most $\lambda G(y,y')$ summed over the two ghosts, $y'$ being the neighbour of the ghost; this gives $d\,e_I(\{y\})\le L+R+O(d^{-1})$. A vertex $w$ of the cell that is not on $I$ has $e_I(\{w\})\le2\lambda g\beta=O(d^{-2})$. So in~\eqref{eq:cellstat}, written for $e_I$, the sum over $w$ contributes $O(d^{-n-1})$, the density $\rho$ does not appear, and the limit of the recursion is the one above.
+
+Now let $S\subset I$ be arbitrary. Its components are paths $C_1,\dots,C_p$, and Proposition~\ref{prop:sep} with~\eqref{eq:Erec} gives $\limsup d^je_I(S)\le\prod_iE^{L_i,R_i}_{|C_i|}$. The product vanishes if some component has flags $(0,0)$. Otherwise $S$ is a path that contains $x_1$ or $x_\kappa$, or the union of a path with $i$ vertices that contains $x_1$ and a path with $j-i$ vertices that contains $x_\kappa$. The corresponding products are at most $2^j/j!$, as $1/(i!\,(j-i)!)\le2^j/j!$.
+\end{proof}
+
+\begin{proposition}\label{prop:exitsum}
+There are an absolute constant $\Lambda_0$ and a degree $d_2$ such that for $d\ge d_2$ and $\lambda$ as in~\eqref{eq:window2},
+\[
+ \sum_{D}\frac{e_{\mathsf R}(D)}{\rho^{|D|}}\le\Lambda_0 ,
+\]
+where the sum is over all finite subsets $D$ of $\{x_1,x_2,\dots\}$, the empty set included.
+\end{proposition}
+
+\begin{proof}
+Let $\kappa$ be the least integer with $\kappa\ge96e/v_0$. By Lemma~\ref{lem:exitcoef} there is $d_2\ge144/v_0$ such that for $d\ge d_2$, all $\lambda$ in~\eqref{eq:window2} and all nonempty $S\subset I=(x_1,\dots,x_\kappa)$,
+\begin{equation}\label{eq:ten}
+ e_I(S)\le\frac{2}{|S|!}\Bigl(\frac2d\Bigr)^{|S|},\qquad\text{hence}\qquad\frac{e_I(S)}{\rho^{|S|}}\le\frac{2}{|S|!}\Bigl(\frac{2}{v_0}\Bigr)^{|S|}
+\end{equation}
+by~\eqref{eq:rholow}. Let $D$ be nonempty, $m=|D|$, and let $\ell$ be the largest index with $x_\ell\in D$.
+
+\emph{Sets with $2m\le\ell$.} The seed $x_\ell$ exits, so by~\eqref{eq:mt},~\eqref{eq:green} and~\eqref{eq:greenbounds},
+\[
+ e_{\mathsf R}(D)\le\lambda\,G(x_\ell,x_1)=\lambda g\beta^{\ell-1}\le2\Bigl(\frac3d\Bigr)^{\ell},\qquad\frac{e_{\mathsf R}(D)}{\rho^m}\le2\Bigl(\frac3d\Bigr)^{\ell}\Bigl(\frac d{v_0}\Bigr)^{\ell/2}=2\Bigl(\frac{3}{\sqrt{v_0d}}\Bigr)^{\ell}.
+\]
+There are $2^{\ell-1}$ sets $D$ with a given $\ell$, and $6/\sqrt{v_0d}\le1/2$. The sum over these sets is at most $\sum_{\ell\ge2}(6/\sqrt{v_0d})^\ell\le1/2$.
+
+\emph{Sets with $2m>\ell$ and $m\ge\kappa$.} Let $I_c=(x_{(c-1)\kappa+1},\dots,x_{c\kappa})$ for $c\ge1$. If a seed of $I_c$ exits $\mathsf R$, an infection path from it reaches $x_0$; this path leaves the cell of $I_c$, and it can only do so by an arrow into one of the two ghosts of the cell. So the seed exits its cell. For different $c$ these events depend on disjoint sets of marks. Let $j_c=|D\cap I_c|$ and let $M$ be the number of cells that meet $\{x_1,\dots,x_\ell\}$. By~\eqref{eq:ten}, $j!\ge(j/e)^j$ and the convexity of $j\mapsto j\log j$,
+\[
+ \frac{e_{\mathsf R}(D)}{\rho^m}\le\prod_{c:\,j_c\ge1}\frac{2}{j_c!}\Bigl(\frac{2}{v_0}\Bigr)^{j_c}\le2^M\Bigl(\frac{2e}{v_0}\Bigr)^m\prod_{c}j_c^{-j_c}\le2^M\Bigl(\frac{2e}{v_0}\cdot\frac Mm\Bigr)^m .
+\]
+Here $M\le\ell/\kappa+1<2m/\kappa+1\le3m/\kappa\le m$, so the right side is at most $(12e/(v_0\kappa))^m$. There are fewer than $2^{2m}$ sets $D$ with $m$ elements and $\ell<2m$. The sum over these sets is at most $\sum_{m\ge1}(48e/(v_0\kappa))^m\le1$.
+
+\emph{Sets with $2m>\ell$ and $m<\kappa$.} These are subsets of $\{x_1,\dots,x_{2\kappa}\}$, so there are at most $4^\kappa$ of them. The hull of $D\cup\{x_0\}$ is a path, and Lemma~\ref{lem:crude} with $\Delta=2$ gives $e_{\mathsf R}(D)/\rho^m\le(8/v_0)^m\le40^\kappa$.
+
+Adding the term $1$ of the empty set, the proposition holds with $\Lambda_0=3+160^\kappa$.
+\end{proof}
+
+\subsection{The cut bound and the proof of Theorem~\ref{thm:infected}\,(iv)}
+\begin{proposition}\label{prop:icut}
+Let $d\ge d_2$ and let $\lambda$ be as in~\eqref{eq:window2}, and put $C_+=61\Lambda_0^3$. Then $C_+^{-1}\gamma_+^n\le u_n\le\gamma_+^n$ for all $n\ge1$, and $u(A)\le C_+\gamma_+^{|A|}$ whenever $A$ is the union of two geodesic paths with the same first vertex.
+\end{proposition}
+
+\begin{proof}
+The bound $u_n\le\gamma_+^n$ is~\eqref{eq:supermult}. Split $P_{n+m}$ at the edge between its $n$th and $(n+1)$st vertices. Each side, with the endpoint on the other side as ghost, is a ray domain, and the vertices of the path on that side lie on a ray from the ghost. Lemma~\ref{lem:split} and Proposition~\ref{prop:exitsum} give $u_{n+m}\le\Lambda_0^2u_nu_m$. So $n\mapsto\Lambda_0^2u_n$ is submultiplicative and $u_n\ge\gamma_+^n/\Lambda_0^2$.
+
+Let $A$ be the union of two geodesic paths from $o$, neither of which contains the other, let $y$ be their last common vertex and $y_1$ the next vertex on the first path. Split at the edge $\{y,y_1\}$. Then $A_1$ lies on a ray in the ray domain of $y_1$ with ghost $y$, and its sum in Lemma~\ref{lem:split} is at most $\Lambda_0$. The set $A_2$ is the second path. It lies on a geodesic $(z_i)$ with $z_0=y$ that does not contain $y_1$, and the ghost of its side $\mathsf D_2$ is $y_1$. Let $D\subset A_2$ and let $D_+$ and $D_-$ be its parts with positive and negative index. A seed $z_i$ with $i>0$ that exits $\mathsf D_2$ has an infection path to $y$; this path first reaches $y$ by an arrow from $z_1$, so the seed exits the ray domain $\mathsf R_+$ of $z_1$ with ghost $y$. The same holds on the other side with a ray domain $\mathsf R_-$. If $y\in D$ exits, then $y$ sends an arrow to $z_1$, $z_{-1}$ or $y_1$ at a time when it is infected in the infection from $(y,0)$ inside the set $B$ of vertices that are nearer to $y$ than to these three neighbours. As in~\eqref{eq:Nbound} this has probability at most $3\lambda g\le12/d$. The three events depend on the marks inside $\mathsf R_+$ and the arrows from $z_1$ to $y$, on the same for $\mathsf R_-$, and on the marks inside $B$ and the arrows out of $y$; so they are independent. With~\eqref{eq:rholow},
+\[
+ \sum_{D\subset A_2}\frac{e_{\mathsf D_2}(D)}{\rho^{|D|}}\le\Bigl(1+\frac{12}{d\rho}\Bigr)\Bigl(\sum_{D_+}\frac{e_{\mathsf R_+}(D_+)}{\rho^{|D_+|}}\Bigr)\Bigl(\sum_{D_-}\frac{e_{\mathsf R_-}(D_-)}{\rho^{|D_-|}}\Bigr)\le61\Lambda_0^2 .
+\]
+Lemma~\ref{lem:split} gives $u(A)\le61\Lambda_0^3u(A_1)u(A_2)\le C_+\gamma_+^{|A|}$. If one path contains the other, $A$ is a path and $u(A)\le\gamma_+^{|A|}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:infected}\,(iv)]
+Let $d_0\ge d_2$ be such that for $d\ge d_0$ the assumptions made at the beginning of this section hold and $\lp$ is an interior point of the interval~\eqref{eq:window2}. Let $d\ge d_0$ and let $\lambda>\lp$ be in that interval. By Theorem~\ref{thm:geodesic}, $(d-1)\gamma_+(\lp)=1$ and $\gamma_+(\lp)\le(1-\varepsilon)\gamma_+(\lambda)$ with $\varepsilon=\varepsilon(\lp,\lambda)$ given by~\eqref{eq:bseps}. Since $d\lambda\le2$ and $\lp\le2/d$, both terms of the minimum in~\eqref{eq:bseps} are at least $(\lambda-\lp)/4$. Hence $\mu=(d-1)\gamma_+(\lambda)$ satisfies $1-1/\mu\ge(\lambda-\lp)/4$. By Proposition~\ref{prop:icut} the infected set satisfies the hypotheses of Lemma~\ref{lem:second} with $C=C_+$, and $\gamma_+(\lambda)\ge1/(d-1)$. Therefore
+\[
+ \theta^{\mathrm{inf}}(\lambda)\ge\frac{\gamma_+(\lambda)}{C_+^3}\Bigl(1-\frac1\mu\Bigr)\ge\frac{\lambda-\lp}{4(d-1)C_+^3}.
+\]
+Since $\theta^{\mathrm{inf}}$ vanishes on $(0,\lp]$, its left derivative at $\lp$ is $0$ and its difference quotients from the right are bounded below by a positive constant. So $\theta^{\mathrm{inf}}$ is not differentiable at $\lp$.
+\end{proof}
+
+\section{The exponent \texorpdfstring{$1/3$}{1/3} in the thinning inequality}\label{sec:sharp}
+
+The bounds of Theorem~\ref{thm:regular}\,(iii) come from the inequality of~\cite[Proposition~2.1]{Shm26}: if $Y\subset X$ are random sets of vertices of $\T$ with an invariant joint law, $X$ is positively associated, and $\delta=\Pb(o\in X\setminus Y)$, then
+\begin{equation}\label{eq:thinning}
+ (d-2)\Bigl(\frac{\theta_X}{d}\Bigr)^3\le2d\,\delta+(d-2)\,\theta_Y ,
+\end{equation}
+where $\theta_X$ and $\theta_Y$ are the probabilities that $o$ lies in an infinite component of $X$ and of $Y$. Theorem~\ref{thm:healthy} shows that for the healthy set of the contact process the exponent $1/3$ that results is not the true one. The inequality itself cannot be improved in this respect.
+
+\begin{proposition}\label{prop:sharp}
+Let $d\ge3$ and $1/(d-1)<p<1$. Let $X$ be the set of open vertices of Bernoulli site percolation with parameter $p$ on $\T$. Say that $v\in X$ has an arm through a neighbour $w$ if $X$ contains an infinite path $v,w,\dots$ without repeated vertices, and let $Y$ be the set of $v\in X$ that have arms through at most two neighbours. Then the joint law of $(X,Y)$ is invariant, $X$ is positively associated, $\theta_Y=0$, and
+\[
+ \lim_{p\downarrow1/(d-1)}\frac{\delta}{\theta_X^3}=\frac{(d-1)^3(d-2)}{6d^2}.
+\]
+In particular no inequality $\theta_X\le C(\delta^{a}+\theta_Y^{a'})$ with $a>1/3$ and $a'>0$ holds for all such pairs.
+\end{proposition}
+
+\begin{proof}
+Invariance is clear, and a product measure is positively associated by Harris' inequality. For a vertex $w$ and a neighbour $w'$ let $\mathcal F(w,w')$ be the event that $w\in X$ and $X$ contains an infinite path from $w$ without repeated vertices that avoids $w'$. Its probability $t$ satisfies $t=p\,(1-(1-t)^{d-1})$, and $t>0$ because $p(d-1)>1$. The vertex $o\in X$ has an arm through $w$ if and only if $\mathcal F(w,o)$ occurs, and these events are independent for the $d$ neighbours $w$ of $o$. Hence
+\[
+ \theta_X=p\bigl(1-(1-t)^d\bigr),\qquad\delta=p\,\Pb\bigl(\mathrm{Bin}(d,t)\ge3\bigr).
+\]
+As $p\downarrow1/(d-1)$ we have $t\to0$, so $\theta_X\sim pdt$ and $\delta\sim p\binom d3t^3$, which gives the limit.
+
+It remains to prove that $Y$ has no infinite component. Since $1-(1-t)^{b}=t\sum_{i=0}^{b-1}(1-t)^i>t\,b\,(1-t)^{b-1}$, the equation for $t$ gives
+\begin{equation}\label{eq:thin}
+ p\,b\,(1-t)^{b-1}<1 .
+\end{equation}
+Fix a vertex $y_0$ and call a vertex $w\ne y_0$ \emph{forward} if $\mathcal F(w,w^-)$ occurs, where $w^-$ is the neighbour of $w$ in the direction of $y_0$. Fix $z_0\ne y_0$. A path $z_0,z_1,\dots,z_n$ that leads away from $y_0$ is \emph{thin} if every $z_i$ is forward and, for $i<n$, no neighbour of $z_i$ other than $z_i^-$ and $z_{i+1}$ is forward. For a given path this has probability at most $p^n(1-t)^{(b-1)n}$, and there are $b^n$ paths. By~\eqref{eq:thin} the expected number of thin paths of length $n$ from $z_0$ tends to $0$. So almost surely, for all $y_0$ and $z_0$, there is no infinite thin path.
+
+Suppose that $Y$ has an infinite component. Then it contains an infinite path $y_0,y_1,\dots$ without repeated vertices, and with respect to $y_0$ every $y_i$, $i\ge1$, is forward. Since no infinite thin path exists, there are indices $1\le i<j$ such that $y_i$ has a forward neighbour $c\notin\{y_{i-1},y_{i+1}\}$ and $y_j$ has a forward neighbour $c'\notin\{y_{j-1},y_{j+1}\}$. Then $y_j$ has arms through $y_{j+1}$ and through $c'$, and also through $y_{j-1}$: follow the path back to $y_i$, step to $c$, and continue along an infinite path of $X$ from $c$ that avoids $y_i$. So $y_j\notin Y$, a contradiction.
+\end{proof}
+
+\section{Numerical checks}\label{sec:numerics}
+
+The following computations are checks of formulas that are proved in the text; no proof depends on them. The programs are short and use only rational or double precision arithmetic.
+
+\emph{The condition~\eqref{eq:kpnum}.} With the exact weights~\eqref{eq:wj} at $d=100$ and $\lambda=1-2/d$, where $r=0.010625$ and $s=0.020196$, the sum in~\eqref{eq:kpnum} is $0.5999$. For each $d$ computed, its maximum over $1-2/d\le\lambda\le4-2/d$ is attained at $\lambda=1-2/d$; at $d=150$ this maximum is $0.3906$ and at $d=1000$ it is $0.0564$.
+
+\emph{The recursions of Section~\ref{sec:infected-threshold}.} For $v\in\{\frac15,\frac14,\frac{313}{1000},\frac12,1,3\}$ and $n\le24$ the numbers $U_n$ and $T^{L,R}_n$ computed from~\eqref{eq:Urec} and~\eqref{eq:Trec} in rational arithmetic agree with the coefficients of the closed forms~\eqref{eq:Fclosed} and~\eqref{eq:Wclosed}, and for $v=0$ they are $0$, $1/n!$ and $2^n/n!$ as used in Lemma~\ref{lem:exitcoef}.
+
+\emph{The expansion of Lemma~\ref{lem:pressure}.} The limit of $\frac1n\log\E e^{-sK_*}$ is the logarithm of the largest eigenvalue of the kernel $e^{-s(b-a)_+}\E[e^{-sL}\mid T=b]\,e^{-b}$ on $(0,\infty)$. Table~\ref{tab:pressure} compares it, computed by power iteration on a grid and divided by the value that the same grid gives at $s=0$ (where the true value is $1$), with $-s/2-s\E L+5s^2/24$ for $s=2/d$ and $r=1/d$. The difference divided by $s^3$ stays bounded, as the lemma asserts.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$ & logarithm of the eigenvalue & $-s/2-s\E L+5s^2/24$ & difference$/s^3$\\
+\midrule
+$10$ & $-0.0985347$ & $-0.0989394$ & $0.051$\\
+$20$ & $-0.0499635$ & $-0.0500595$ & $0.096$\\
+$40$ & $-0.0250428$ & $-0.0250584$ & $0.125$\\
+$80$ & $-0.0125180$ & $-0.0125203$ & $0.142$\\
+$160$ & $-0.0062555$ & $-0.0062558$ & $0.150$\\
+\bottomrule
+\end{tabular}
+\caption{The expansion of Lemma~\ref{lem:pressure} with $s=2/d$, $r=1/d$.}\label{tab:pressure}
+\end{table}
+
+\emph{The limit of Proposition~\ref{prop:sharp}.} For $d=3$ and $p(d-1)-1=10^{-2},10^{-3},10^{-4}$ the ratio $\delta/\theta_X^3$ is $0.15415$, $0.14874$, $0.14821$, and the limit is $4/27=0.14815$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Small degrees on the healthy side.} Is $\theta^{\mathrm{hea}}(\lambda)\ge c_d(\lc-\lambda)$ for every $d\ge3$? Two steps of our proof need large $d$. The cut bound of Proposition~\ref{prop:hcut} rests on the inequality~\eqref{eq:kpnum}, whose left side exceeds $a$ for degrees not much below $100$ because the weights $w_1$ and $w_2$ are of order $1/d$. Lemma~\ref{lem:rate}, which gives $(d-1)\gamma(\lambda)-1\ge c(\lc-\lambda)$, needs $(d-2)^2\lambda\lc\ge1$; for $d=3$ this is not known to hold, since the available bounds are $2/3\le\lc\le2$.
+\item \emph{A rate for $\gamma$ in every degree.} Is there, for every $d\ge3$ and every compact $K\subset(\lambda_1,\infty)$, a constant $c>0$ with $\gamma(\lambda)\ge(1+c(z-\lambda))\gamma(z)$ for $\lambda<z$ in $K$? On the infected side this holds for $\gamma_+$ by the theorem of Broman and Steif. In the proof of Lemma~\ref{lem:rate} the coefficient $zD-\lambda/D$ changes sign when $(d-2)^2\lambda z<1$, and the supermartingale property is lost.
+\item \emph{The infected side in every degree.} Is $\theta^{\mathrm{inf}}(\lambda)\ge c_d(\lambda-\lp)$ for every $d\ge3$, and is $\theta^{\mathrm{inf}}(\lambda)\le C_d(\lambda-\lp)$? For the lower bound, Proposition~\ref{prop:exitsum} uses that near $\lp$ the density is of order $1/d$ while the exit probabilities of $j$ seeds of a cell are of order $d^{-j}/j!$; the degree $d_0$ comes from the limits in Lemma~\ref{lem:exitcoef} and is not explicit. For the upper bound, and for a bound $C/n$ on the probability that the infected component of $o$ reaches distance $n$ at $\lp$, the proof of Proposition~\ref{prop:hupper} would need conditional association given that a set of vertices is infected; the theorem of van den Berg, H\"aggstr\"om and Kahn conditions on healthy vertices. The lower bound $c/n$ for this probability does hold for $d\ge d_0$, by Proposition~\ref{prop:icut} and Lemma~\ref{lem:second}.
+\item \emph{Further terms.} Find the coefficient of $d^{-3}$ in the expansion of $\lc$, and decide whether $\lp=1/d+\coth(1)/d^2+O(d^{-3})$. For $\lc$, the error in Lemma~\ref{lem:pressure} is of the order of the term sought, and the next order needs the third cumulant of $K_*$ and the families with two births. For $\lp$, the limits in Lemmas~\ref{lem:bulk} and~\ref{lem:cellrec} are taken for a fixed number of vertices, and the number of vertices needed grows as $\alpha$ approaches $\coth1$.
+\item \emph{Regularity away from the thresholds.} Are $\theta^{\mathrm{hea}}$ and $\theta^{\mathrm{inf}}$ real analytic on $(\lambda_1,\lc)$ and on $(\lp,\infty)$? Proposition~\ref{prop:analytic} covers events that depend on finitely many vertices, with a bound in the complex disc that grows with the number of vertices; the percolation probabilities are limits of such probabilities and the bound is not uniform.
+\item \emph{The derivative in small degree.} Is there a degree $d\ge3$ for which one of the two percolation probabilities is differentiable at its threshold? Both of our proofs of non-differentiability use a large degree, through the cut bound of Proposition~\ref{prop:hcut} on the healthy side and the limits of Lemma~\ref{lem:exitcoef} on the infected side, so the behaviour suggested in~\cite{FJ26} may still occur for small $d$.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+The programs behind Section~\ref{sec:numerics} and their output are at
+\url{https://github.com/yspennstate/contact-process-tree-percolation-thresholds}.
+Math Brain is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent found the exponential moments and analyticity of Theorem~\ref{thm:regular}, the example of Proposition~\ref{prop:sharp}, the change of rate of Lemma~\ref{lem:tilt}, the criteria of Theorem~\ref{thm:geodesic}, the two expansions of the thresholds and the linear lower bounds in large degree, with first proofs.
+A Claude agent (Anthropic) rederived the proofs, found the bound of Proposition~\ref{prop:hcut} in degree at least $100$, the proofs of Lemmas~\ref{lem:avoid} and~\ref{lem:pressure} and of Propositions~\ref{prop:sep}, \ref{prop:iblocks} and~\ref{prop:exitsum}, wrote the programs behind Section~\ref{sec:numerics} and wrote the manuscript. A separate Claude agent, given only the text, read it as a referee, and the points it raised were corrected. No mathematician has checked the paper.
+The questions are those of Fernley and Jacob~\cite{FJ26}. The paper rests on earlier results. Pemantle~\cite{Pem92} introduced the two critical values of the contact process on trees, and Liggett~\cite{Lig96} and Stacey~\cite{Sta96} separated them in degree three. The comparison of infected sets at two rates uses the domination theorem of Broman and Steif~\cite{BS06}. The positive correlations used throughout are due to Harris~\cite{Har77} and, under conditioning, to van den Berg, H\"aggstr\"om and Kahn~\cite{BHK06}. The paper is part of a broader research project on the use of AI to prove open problems. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BHK06}
+J.~van den Berg, O.~H\"aggstr\"om and J.~Kahn,
+\emph{Some conditional correlation inequalities for percolation and related processes},
+Random Structures Algorithms \textbf{29} (2006), 417--435; arXiv:math/0408176.
+\bibitem{BS06}
+E.~I.~Broman and J.~E.~Steif,
+\emph{Dynamical stability of percolation for some interacting particle systems and $\varepsilon$-movability},
+Ann.\ Probab.\ \textbf{34} (2006), 539--576; arXiv:math/0605641.
+\bibitem{FJ26} J.~Fernley and E.~Jacob, \emph{Percolation of the contact process on the regular tree}, arXiv:2609.09972, 2026.
+\bibitem{Har77} T.~E.~Harris, \emph{A correlation inequality for Markov processes in partially ordered state spaces}, Ann.\ Probab.\ \textbf{5} (1977), 451--454.
+\bibitem{HH21}
+J.~Hermon and T.~Hutchcroft,
+\emph{Supercritical percolation on nonamenable graphs: isoperimetry, analyticity, and exponential decay of the cluster size distribution},
+Invent.\ Math.\ \textbf{224} (2021), 445--486.
+\bibitem{KP86}
+R.~Koteck\'y and D.~Preiss,
+\emph{Cluster expansion for abstract polymer models},
+Comm.\ Math.\ Phys.\ \textbf{103} (1986), 491--498.
+\bibitem{Lig85} T.~M.~Liggett, \emph{Interacting Particle Systems}, Grundlehren der mathematischen Wissenschaften~276, Springer, New York, 1985.
+\bibitem{Lig96} T.~M.~Liggett, \emph{Multiple transition points for the contact process on the binary tree}, Ann.\ Probab.\ \textbf{24} (1996), 1675--1710.
+\bibitem{LS06} T.~M.~Liggett and J.~E.~Steif, \emph{Stochastic domination: the contact process, Ising models and FKG measures}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{42} (2006), 223--243.
+\bibitem{Pem92} R.~Pemantle, \emph{The contact process on trees}, Ann.\ Probab.\ \textbf{20} (1992), 2089--2116. \url{https://doi.org/10.1214/aop/1176989541}
+\bibitem{RV22} B.~R\'ath and D.~Valesin, \emph{On the threshold of spread-out contact process percolation}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{58} (2022), 1808--1848.
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{Continuity of the infected and healthy percolation transitions of the stationary contact process on regular trees},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24993803}
+\bibitem{Sta96} A.~M.~Stacey, \emph{The existence of an intermediate phase for the contact process on trees}, Ann.\ Probab.\ \textbf{24} (1996), 1711--1726.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\T$, $o$, $X_\lambda$, $\rho$ & $d$-regular tree, root, set of infected vertices, density & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:1]{p.~\pageref*{def:1}}}\\
+$\theta^{\mathrm{inf}}$, $\theta^{\mathrm{hea}}$ & infected and healthy percolation probabilities & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:1]{p.~\pageref*{def:1}}}\\
+$\lambda_1$, $\lp$, $\lc$ & survival threshold, infected and healthy percolation thresholds & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:1]{p.~\pageref*{def:1}}}\\
+$P_n$, $q_n$, $u_n$ & $n$ consecutive vertices of a geodesic; probabilities that $P_n$ is healthy, infected & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[def:23]{p.~\pageref*{def:23}}}\\
+$\xi^A_t$, $q(A)$, $u(A)$ & contact process from $A$; probabilities that $A$ is healthy, infected & \mbox{\hyperref[sec:prelim]{Section~\ref*{sec:prelim}}} & \mbox{\hyperref[def:2]{p.~\pageref*{def:2}}}\\
+$b$ & $d-1$ & \mbox{\hyperref[sec:prelim]{Section~\ref*{sec:prelim}}} & \mbox{\hyperref[def:3]{p.~\pageref*{def:3}}}\\
+$(\mathsf D,\mathsf G)$, $u_{\mathsf D}$, $e_{\mathsf D}$ & domain with ghosts; probabilities that all seeds succeed, exit & \mbox{\hyperref[sec:prelim]{Section~\ref*{sec:prelim}}} & \mbox{\hyperref[def:4]{p.~\pageref*{def:4}}}\\
+$m_t$, $G$, $\beta$, $g$ & expected number of infection paths, its time integral $G(v,y)=g\beta^{\mathrm{dist}(v,y)}$ & \mbox{\hyperref[sec:prelim]{Section~\ref*{sec:prelim}}} & \mbox{\hyperref[def:5]{p.~\pageref*{def:5}}}\\
+$\tau$, $J$, $V$, $B(S)$, $k(S)$ & extinction time, number of jumps, integrated size; boundary pairs and components of $S$ & \mbox{\hyperref[sec:finite]{Section~\ref*{sec:finite}}} & \mbox{\hyperref[def:6]{p.~\pageref*{def:6}}}\\
+$\mathsf B(v,w)$, $\sigma$ & branch, probability of survival inside a branch & \mbox{\hyperref[sec:finite]{Section~\ref*{sec:finite}}} & \mbox{\hyperref[def:7]{p.~\pageref*{def:7}}}\\
+$\gamma$, $\gamma_+$ & limits of $q_n^{1/n}$ and $u_n^{1/n}$ & \mbox{\hyperref[sec:geodesic]{Section~\ref*{sec:geodesic}}} & \mbox{\hyperref[def:8]{p.~\pageref*{def:8}}}\\
+$\varepsilon(\lambda,z)$ & deletion probability in the theorem of Broman and Steif & \mbox{\hyperref[sec:geodesic]{Section~\ref*{sec:geodesic}}} & \mbox{\hyperref[eq:bseps]{p.~\pageref*{eq:bseps}}}\\
+$p_k$, $\pi_j(k)$, $v_j$ & conditional probabilities along a healthy path & \mbox{\hyperref[sec:healthy-all]{Section~\ref*{sec:healthy-all}}} & \mbox{\hyperref[def:9]{p.~\pageref*{def:9}}}\\
+$x$, $\tilde\lambda$, $r$, $s$ & $1/(\lambda(d-2))$, $\lambda x^2$, $d\tilde\lambda$, $2\lambda x(1-x)$ & \mbox{\hyperref[sec:healthy-threshold]{Section~\ref*{sec:healthy-threshold}}} & \mbox{\hyperref[def:10]{p.~\pageref*{def:10}}}\\
+$N$, $W$ & number of births and total lifetime of a family of potential particles & \mbox{\hyperref[sec:healthy-threshold]{Section~\ref*{sec:healthy-threshold}}} & \mbox{\hyperref[def:21]{p.~\pageref*{def:21}}}\\
+$T_i$, $L_i$, $K$, $K_*$ & lifetimes, time by which a protected child outlives its parent, integrals of the number of components & \mbox{\hyperref[sec:healthy-threshold]{Section~\ref*{sec:healthy-threshold}}} & \mbox{\hyperref[def:22]{p.~\pageref*{def:22}}}\\
+$\mathsf p(y)$ & parent of $y$ with respect to a fixed end & \mbox{\hyperref[sec:healthy-cut]{Section~\ref*{sec:healthy-cut}}} & \mbox{\hyperref[def:11]{p.~\pageref*{def:11}}}\\
+$w_j$, $r_*$, $s_*$ & weight of a polymer of radius $j$; bounds for $r$ and $s$ & \mbox{\hyperref[sec:healthy-cut]{Section~\ref*{sec:healthy-cut}}} & \mbox{\hyperref[def:12]{p.~\pageref*{def:12}}}\\
+$H$, $\Delta$, $c_1$ & hull of the seeds and ghosts, bound for its degrees, $\alpha_0+4\Delta$ & \mbox{\hyperref[sec:infected-threshold]{Section~\ref*{sec:infected-threshold}}} & \mbox{\hyperref[def:14]{p.~\pageref*{def:14}}}\\
+$\alpha$, $v$, $U_n$ & $\lambda=1/d+\alpha/d^2$, $v=\alpha-1$, limit coefficients for paths & \mbox{\hyperref[sec:infected-threshold]{Section~\ref*{sec:infected-threshold}}} & \mbox{\hyperref[def:15]{p.~\pageref*{def:15}}}\\
+$F$, $\mathsf D(z)$ & generating function of $U_n$, $2+v-ve^{2z}$ & \mbox{\hyperref[sec:infected-threshold]{Section~\ref*{sec:infected-threshold}}} & \mbox{\hyperref[def:16]{p.~\pageref*{def:16}}}\\
+$I$, $u_I$, $e_I$ & path of $\kappa$ vertices and the probabilities of its cell & \mbox{\hyperref[sec:infected-threshold]{Section~\ref*{sec:infected-threshold}}} & \mbox{\hyperref[def:17]{p.~\pageref*{def:17}}}\\
+$T^{L,R}_n$ & limit coefficients for paths in a cell with flags $L,R$ & \mbox{\hyperref[sec:infected-threshold]{Section~\ref*{sec:infected-threshold}}} & \mbox{\hyperref[def:18]{p.~\pageref*{def:18}}}\\
+$\mathsf R$, $v_0$, $\Lambda_0$, $C_+$ & ray domain, $1/5$, bound for the sum over exits, $61\Lambda_0^3$ & \mbox{\hyperref[sec:infected-cut]{Section~\ref*{sec:infected-cut}}} & \mbox{\hyperref[def:20]{p.~\pageref*{def:20}}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

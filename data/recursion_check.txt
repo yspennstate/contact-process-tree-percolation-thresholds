@@ -1,0 +1,14 @@
+v = 1/5       closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 1.198948
+v = 1/4       closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 1.098612
+v = 313/1000  closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 1.000049
+v = 1/2       closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 0.804719
+v = 1         closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 0.549306
+v = 3         closed form of U: True   T00 = U: True   T10 closed form: True   T11 = (1+2/v)U: True   T01 = T10: True   z_* = 0.255413
+v = 0:  T00 = 0: True   T10 = 1/n!: True   T11 = 2^n/n!: True
+coth(1) = 1.313035285499,  1 + 2/(e^2-1) = 1.313035285499
+alpha = 1.250000   z_* = 1.098612
+alpha = 1.300000   z_* = 1.018441
+alpha = 1.313035   z_* = 1.000000
+alpha = 1.320000   z_* = 0.990501
+alpha = 1.400000   z_* = 0.895880
+all exact checks passed: True
