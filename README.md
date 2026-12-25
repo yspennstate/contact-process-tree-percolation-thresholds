@@ -1,5 +1,7 @@
 # Critical behaviour of the percolation transitions of the contact process on regular trees
 
+Zenodo: [doi:10.5281/zenodo.25627134](https://doi.org/10.5281/zenodo.25627134) (all versions).
+
 Yitzchak Shmalo
 
 ## Abstract
