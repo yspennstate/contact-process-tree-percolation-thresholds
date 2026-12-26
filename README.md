@@ -10,7 +10,7 @@ For the contact process on the d-regular tree in its upper invariant law, Fernle
 
 ## Files
 
-- `main.pdf`, `main.tex`: the paper.
+- [`main.pdf`](main.pdf), `main.tex`: the paper.
 - `code/`: the four programs behind the section on numerical checks. No proof depends on them.
 - `data/`: their output.
 
